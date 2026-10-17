@@ -1,0 +1,181 @@
+.system-explorer {
+  --color-accent: 247 133 94;
+  --color-accent-hover: 255 166 134;
+  background: #1c201e;
+  color: #f0ede1;
+  border: 1px solid #4b5146;
+  position: relative;
+  box-shadow: 8px 8px 0 rgb(var(--color-line) / 0.05);
+}
+.explorer-top,
+.explorer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #a7ae9d;
+  font-size: 9px;
+  padding: 16px 20px;
+}
+.explorer-top {
+  border-bottom: 1px solid #41463e;
+}
+.explorer-top i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #f7855e;
+  margin-right: 6px;
+}
+.explorer-controls {
+  display: flex;
+  padding: 12px 16px 0;
+  gap: 4px;
+}
+.explorer-controls button {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  color: #c1c5b7;
+}
+.explorer-controls button span {
+  font-family: var(--font-ibm-plex), monospace;
+  font-size: 9px;
+  margin-right: 8px;
+  opacity: 0.8;
+}
+.explorer-controls button:hover {
+  background: #30352e;
+}
+.explorer-controls button[aria-pressed='true'] {
+  border-color: #80523e;
+  background: #3d2c23;
+  color: #ffab8e;
+}
+.system-diagram {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+}
+.diagram-axis {
+  position: absolute;
+  inset: 16px 0 auto;
+  text-align: center;
+  color: #a7ae9d;
+  font-size: 8px;
+}
+.diagram-circuit {
+  width: 100%;
+  height: 100%;
+  color: #a7ae9d;
+}
+.circuit-ring,
+.circuit-wire,
+.circuit-cross {
+  fill: none;
+  stroke: #535b4d;
+  stroke-width: 1;
+}
+.circuit-ring {
+  stroke-dasharray: 2 5;
+}
+.circuit-accent {
+  stroke: #f7855e;
+  stroke-width: 2;
+  stroke-dasharray: 14 300;
+  animation: circuit-flow 8s linear infinite;
+}
+.circuit-terminal {
+  fill: #f7855e;
+}
+.circuit-core {
+  fill: #282f27;
+  stroke: #86917b;
+}
+.diagram-node {
+  position: absolute;
+  font-size: 8px;
+  padding: 5px 8px;
+  background: #1c201e;
+  border: 1px solid #555e4e;
+  white-space: nowrap;
+}
+.node-input {
+  left: 4%;
+  top: 24%;
+}
+.node-process {
+  left: 50%;
+  top: 75%;
+  transform: translateX(-50%);
+}
+.node-output {
+  right: 4%;
+  top: 67%;
+}
+.explorer-detail {
+  padding: 0 24px 22px;
+  min-height: 207px;
+}
+.explorer-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  border-top: 1px solid #41463e;
+  padding-top: 15px;
+  margin-bottom: 10px;
+}
+.explorer-metric strong {
+  font-size: 35px;
+  letter-spacing: -1px;
+  font-weight: 400;
+  color: #f7855e;
+  line-height: 1.1;
+}
+.explorer-metric span {
+  color: #b4bdab;
+  font-size: 9px;
+}
+.explorer-detail h2 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.explorer-detail p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #b7beae;
+}
+.explorer-detail a {
+  color: #ffab8e;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 18px;
+  margin-top: 4px;
+}
+.explorer-bottom {
+  border-top: 1px solid #41463e;
+  padding-block: 10px;
+  font-size: 7px;
+}
+@keyframes circuit-flow {
+  to {
+    stroke-dashoffset: -628;
+  }
+}
+@media (max-width: 400px) {
+  .explorer-controls {
+    padding-inline: 8px;
+  }
+  .explorer-controls button {
+    font-size: 11px;
+  }
+  .explorer-controls button span {
+    margin-right: 4px;
+  }
+  .explorer-detail {
+    padding-inline: 18px;
+  }
+}

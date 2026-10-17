@@ -1,0 +1,186 @@
+.lab-about {
+  background: rgb(var(--color-elevated));
+  border-block: 1px solid rgb(var(--color-line) / 0.16);
+}
+.engineer-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: 100px;
+}
+.engineer-portrait {
+  position: relative;
+  max-width: 320px;
+  padding: 18px 18px 38px;
+  background: #d6d5c6;
+  transform: rotate(-3deg);
+  margin: 10px 0 40px 8px;
+  box-shadow: 4px 6px 0 rgb(var(--color-line) / 0.06);
+}
+.engineer-portrait img {
+  height: 300px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1);
+}
+.engineer-portrait span {
+  position: absolute;
+  bottom: 13px;
+  left: 18px;
+  color: #40473b;
+  font-size: 9px;
+}
+.engineer-profile h3 {
+  font-size: 31px;
+  margin-bottom: 20px;
+  letter-spacing: -0.6px;
+}
+.engineer-profile > p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgb(var(--color-fg-muted));
+  margin-bottom: 20px;
+}
+.record-heading {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgb(var(--color-line) / 0.3);
+  font-size: 9px;
+  color: rgb(var(--color-fg-subtle));
+}
+.career-entry {
+  border-bottom: 1px solid rgb(var(--color-line) / 0.2);
+}
+.career-entry summary {
+  display: grid;
+  grid-template-columns: 25px 1fr 20px;
+  gap: 20px;
+  padding-block: 25px;
+  list-style: none;
+  cursor: pointer;
+}
+.career-entry summary:hover {
+  color: rgb(var(--color-accent));
+}
+.career-index {
+  color: rgb(var(--color-accent));
+  padding-top: 6px;
+}
+.career-company {
+  display: block;
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+.career-title {
+  display: block;
+  font-size: 13px;
+  color: rgb(var(--color-fg-muted));
+  margin-top: 7px;
+}
+.career-date {
+  display: block;
+  font-size: 9px;
+  margin-top: 8px;
+  color: rgb(var(--color-fg-subtle));
+}
+.career-content {
+  padding: 0 20px 28px 45px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgb(var(--color-fg-muted));
+}
+.career-content > ul:not(.lab-tags) {
+  list-style: disc;
+  padding-left: 18px;
+}
+.career-content > ul:not(.lab-tags) li {
+  margin-bottom: 12px;
+}
+.education-note {
+  margin-top: 30px;
+}
+.education-note p {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.education-note p span {
+  font-size: 13px;
+  color: rgb(var(--color-fg-muted));
+}
+.lab-toolkit {
+  border-top: 1px solid rgb(var(--color-line) / 0.2);
+  margin-top: 70px;
+  padding-top: 35px;
+}
+.lab-toolkit > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.lab-toolkit h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.lab-toolkit p:not(.lab-eyebrow) {
+  font-family: var(--font-ibm-plex), monospace;
+  font-size: 11px;
+  line-height: 1.9;
+  color: rgb(var(--color-fg-muted));
+}
+.lab-references {
+  margin-top: 70px;
+  padding-top: 35px;
+  border-top: 1px solid rgb(var(--color-line) / 0.2);
+}
+.lab-references > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.lab-references blockquote {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: 25px;
+  line-height: 1.45;
+}
+.lab-references figcaption {
+  margin-top: 22px;
+  font-size: 12px;
+}
+.lab-references figcaption span {
+  display: block;
+  color: rgb(var(--color-fg-subtle));
+  margin-top: 5px;
+  font-size: 10px;
+}
+@media (max-width: 1000px) {
+  .engineer-grid {
+    gap: 50px;
+  }
+}
+@media (max-width: 700px) {
+  .engineer-grid {
+    grid-template-columns: 1fr;
+  }
+  .engineer-profile {
+    max-width: 440px;
+  }
+  .engineer-portrait {
+    width: calc(100% - 16px);
+  }
+  .lab-toolkit > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab-references > div {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .career-entry summary {
+    gap: 12px;
+  }
+  .career-content {
+    padding-left: 37px;
+  }
+}

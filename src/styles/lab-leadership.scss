@@ -1,0 +1,134 @@
+.leadership-evidence {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 70px;
+  padding-block: 85px;
+  border-bottom: 1px solid rgb(var(--color-line) / 0.2);
+}
+.leadership-story h2 {
+  font-size: clamp(34px, 3.5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+.leadership-story > p:not(.lab-eyebrow) {
+  color: rgb(var(--color-fg-muted));
+  line-height: 1.8;
+  font-size: 15px;
+  margin-top: 25px;
+  max-width: 500px;
+}
+.leadership-progression {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-block: 28px 15px;
+  font-size: 10px;
+}
+.leadership-progression strong {
+  color: rgb(var(--color-accent));
+  border: 1px solid rgb(var(--color-accent) / 0.6);
+  padding: 7px 14px;
+  font-weight: 400;
+}
+.leadership-letter {
+  background: #e3dfd0;
+  color: #30372e;
+  padding: 30px;
+  border-top: 3px solid #9d4c30;
+  align-self: center;
+}
+.leadership-letter > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 8px;
+  color: #53594b;
+}
+.leadership-letter blockquote {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(28px, 2.8vw, 38px);
+  line-height: 1.25;
+  margin-block: 30px;
+}
+.leadership-letter figcaption strong,
+.leadership-letter figcaption span {
+  display: block;
+  font-size: 13px;
+}
+.leadership-letter figcaption span {
+  color: #53594b;
+  font-size: 11px;
+  margin-top: 4px;
+}
+.leadership-letter > p {
+  color: #53594b;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 22px;
+}
+.leadership-letter a {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  margin-top: 15px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.systems-lab .leadership-letter a:hover {
+  color: #963b20;
+}
+.systems-lab .leadership-letter a:focus-visible {
+  outline-color: #963b20;
+}
+.lab-references > div {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+.reference-context {
+  font-size: 12px;
+  color: rgb(var(--color-fg-muted));
+  margin-top: 16px;
+}
+.lab-references .lab-text-link {
+  font-size: 11px;
+  margin-top: 10px;
+}
+.case-visual-4 {
+  background-color: #cbd0bb;
+}
+.case-visual-5 {
+  background-color: #d8c9b5;
+}
+.integrity-evidence,
+.coaching-evidence {
+  display: grid;
+  gap: 14px;
+  width: 80%;
+  font-family: var(--font-ibm-plex), monospace;
+  font-size: 11px;
+}
+.integrity-evidence > div,
+.coaching-evidence > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid currentColor;
+}
+.integrity-evidence p,
+.coaching-evidence p {
+  text-align: center;
+  font-size: 9px;
+}
+@media (max-width: 800px) {
+  .leadership-evidence {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-block: 60px;
+  }
+  .lab-references > div {
+    grid-template-columns: 1fr;
+  }
+}

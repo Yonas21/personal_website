@@ -1,0 +1,142 @@
+.lab-hero-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 35px;
+  color: rgb(var(--color-fg-muted));
+}
+.lab-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 64px;
+  padding-block: 64px 70px;
+}
+.lab-hero-copy h1 {
+  font-size: clamp(58px, 6.2vw, 92px);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -4.5px;
+}
+.lab-hero-copy h1 em {
+  color: rgb(var(--color-accent));
+}
+.lab-period {
+  font-size: 18px;
+  padding-left: 7px;
+  color: rgb(var(--color-accent));
+}
+.lab-intro {
+  margin-top: 30px;
+  max-width: 400px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgb(var(--color-fg-muted));
+}
+.lab-hero-domains {
+  margin-top: 21px;
+  font-size: 9px;
+  color: rgb(var(--color-fg-subtle));
+}
+.lab-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 35px;
+}
+.lab-proof-strip {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.2fr 1.2fr;
+  border-block: 1px solid rgb(var(--color-line) / 0.2);
+  padding-block: 26px;
+  gap: 26px;
+  align-items: center;
+}
+.lab-proof-strip > div {
+  padding-left: 28px;
+  border-left: 1px solid rgb(var(--color-line) / 0.2);
+}
+.lab-proof-strip strong {
+  font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 39px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+.lab-proof-strip strong span {
+  font-size: 0.65em;
+  color: rgb(var(--color-fg-subtle));
+}
+.lab-proof-strip div p {
+  font-size: 12px;
+  color: rgb(var(--color-fg-muted));
+  margin-top: 8px;
+}
+.lab-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  color: rgb(var(--color-fg-subtle));
+  font-size: 9px;
+}
+@media (max-width: 1100px) {
+  .lab-hero-grid {
+    gap: 30px;
+  }
+  .lab-hero-copy h1 {
+    font-size: 66px;
+    letter-spacing: -3px;
+  }
+}
+@media (max-width: 800px) {
+  .lab-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .lab-hero-copy h1 {
+    font-size: clamp(58px, 10vw, 90px);
+  }
+  .lab-intro {
+    max-width: 490px;
+  }
+  .lab-proof-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab-proof-strip > div {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  .lab-hero-meta {
+    font-size: 8px;
+    gap: 12px;
+    padding-top: 25px;
+  }
+  .lab-hero-meta > span:last-child {
+    text-align: right;
+  }
+  .lab-hero-meta .lab-muted {
+    display: block;
+  }
+  .lab-hero-grid {
+    padding-block: 45px;
+  }
+  .lab-hero-copy h1 {
+    font-size: 56px;
+  }
+  .lab-intro {
+    font-size: 16px;
+  }
+  .lab-actions {
+    gap: 22px;
+  }
+  .lab-button {
+    gap: 20px;
+    padding-inline: 16px;
+  }
+  .lab-hero-bottom {
+    font-size: 8px;
+  }
+}
