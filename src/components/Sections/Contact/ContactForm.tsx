@@ -84,6 +84,7 @@ const ContactForm: FC = memo(() => {
   return (
     <form className="grid grid-cols-1 gap-4" onSubmit={handleSendMessage}>
       <input
+        aria-label="Name"
         autoComplete="name"
         className={inputClasses}
         name="from_name"
@@ -94,6 +95,7 @@ const ContactForm: FC = memo(() => {
         value={data.from_name}
       />
       <input
+        aria-label="Email"
         autoComplete="email"
         className={inputClasses}
         name="from_email"
@@ -113,6 +115,7 @@ const ContactForm: FC = memo(() => {
         value={data.company}
       />
       <textarea
+        aria-label="Message"
         className={inputClasses}
         maxLength={1000}
         name="message"

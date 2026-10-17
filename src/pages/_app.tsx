@@ -1,5 +1,13 @@
 import 'tailwindcss/tailwind.css';
 import '../globalStyles.scss';
+import '../styles/lab-base.scss';
+import '../styles/lab-hero.scss';
+import '../styles/lab-explorer.scss';
+import '../styles/lab-evidence.scss';
+import '../styles/lab-cases.scss';
+import '../styles/lab-profile.scss';
+import '../styles/lab-contact.scss';
+import '../styles/lab-leadership.scss';
 
 import type {AppProps} from 'next/app';
 import {IBM_Plex_Mono, Instrument_Serif, Outfit} from 'next/font/google';
