@@ -1,4 +1,8 @@
-import {memo, useState} from 'react';
+import {memo, useCallback, useEffect, useState} from 'react';
+
+import ExplorerConsole from './ExplorerConsole';
+import {explorerScripts, RunMode} from './explorerScripts';
+import {REPLAY_EVENT} from './paletteCommands';
 
 const systems = [
   {
@@ -36,7 +40,31 @@ const systems = [
 
 const SystemExplorer = memo(() => {
   const [selected, setSelected] = useState(0);
+  const [run, setRun] = useState<{id: number; mode: RunMode} | null>(null);
+  const [tried, setTried] = useState(false);
   const system = systems[selected];
+  const script = explorerScripts[selected];
+  const select = useCallback((index: number) => {
+    setSelected(index);
+    setRun(null);
+  }, []);
+  const start = useCallback((mode: RunMode) => {
+    setTried(true);
+    setRun(prev => ({id: (prev?.id ?? 0) + 1, mode}));
+  }, []);
+  const stop = useCallback(() => setRun(null), []);
+
+  // The command palette can start a replay from anywhere on the page.
+  useEffect(() => {
+    const onReplay = (event: Event) => {
+      const {system, mode} = (event as CustomEvent<{system: number; mode: RunMode}>).detail;
+      setSelected(system);
+      setTried(true);
+      setRun(prev => ({id: (prev?.id ?? 0) + 1, mode}));
+    };
+    window.addEventListener(REPLAY_EVENT, onReplay);
+    return () => window.removeEventListener(REPLAY_EVENT, onReplay);
+  }, []);
 
   return (
     <div aria-label="Interactive system explorer" className="system-explorer">
@@ -53,14 +81,14 @@ const SystemExplorer = memo(() => {
             aria-label={item.name}
             aria-pressed={selected === index}
             key={item.code}
-            onClick={() => setSelected(index)}
+            onClick={() => select(index)}
             type="button">
             <span>0{index + 1}</span>
             {item.name}
           </button>
         ))}
       </div>
-      <div className="system-diagram">
+      <div className="system-diagram" data-state={run?.mode ?? 'idle'}>
         <span className="diagram-axis lab-mono">INPUT → PROCESS → OUTCOME</span>
         <svg aria-hidden="true" className="diagram-circuit" viewBox="0 0 500 270">
           <defs>
@@ -84,6 +112,18 @@ const SystemExplorer = memo(() => {
         <div className="diagram-node node-input lab-mono">{system.nodes[0]}</div>
         <div className="diagram-node node-process lab-mono">{system.nodes[1]}</div>
         <div className="diagram-node node-output lab-mono">{system.nodes[2]}</div>
+        {run && (
+          <ExplorerConsole key={`${selected}-${run.id}`} lines={script[run.mode]} mode={run.mode} onClose={stop} />
+        )}
+      </div>
+      <div aria-label="Replay this system" className={`explorer-run${tried ? '' : ' is-hint'}`} role="group">
+        <span className="lab-mono">{tried ? 'REPLAY ▸' : 'TRY IT: BREAK IT, THEN FIX IT ▸'}</span>
+        <button aria-pressed={run?.mode === 'broken'} onClick={() => start('broken')} type="button">
+          {script.brokenLabel}
+        </button>
+        <button aria-pressed={run?.mode === 'fixed'} onClick={() => start('fixed')} type="button">
+          {script.fixedLabel}
+        </button>
       </div>
       <div aria-live="polite" className="explorer-detail" id="system-detail">
         <div className="explorer-metric">
@@ -98,7 +138,7 @@ const SystemExplorer = memo(() => {
       </div>
       <div className="explorer-bottom lab-mono">
         <span>INTERACTIVE SCHEMATIC</span>
-        <span>ILLUSTRATION / NOT LIVE DATA</span>
+        <span>ILLUSTRATIVE REPLAY / NOT LIVE DATA</span>
       </div>
     </div>
   );

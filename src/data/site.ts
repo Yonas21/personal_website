@@ -2,7 +2,7 @@ export const SITE_URL = 'https://yonasalem.vercel.app';
 export const SITE_NAME = 'Yonas Alem';
 export const SITE_TITLE = 'Yonas Alem | Senior Full Stack Engineer';
 export const SITE_DESCRIPTION =
-  'Yonas Alem is a senior full stack engineer in Addis Ababa (EAT, UTC+3). Node.js, PostgreSQL, and React. Production work across marketplace analytics, gaming, and payments. Open to remote roles.';
+  'Yonas Alem is a senior full stack engineer in Addis Ababa (EAT, UTC+3) with six years in production: Node.js, PostgreSQL, React, and AWS across payment rails, real-money gaming, and marketplace analytics. Open to remote roles.';
 export const PERSON_JOB_TITLE = 'Senior Full Stack Engineer';
 export const PERSON_IMAGE_PATH = '/yonas-alem.jpg';
 export const PERSON_EMAIL = 'yonalem21@gmail.com';

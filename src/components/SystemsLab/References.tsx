@@ -3,7 +3,7 @@ import {memo} from 'react';
 import {colleagueReferences} from '../../data/evidence';
 
 const References = memo(() => (
-  <div className="lab-references" id="testimonials">
+  <div className="lab-references" data-reveal id="testimonials">
     <p className="lab-eyebrow">WHAT IT’S LIKE TO WORK TOGETHER</p>
     <div>
       {colleagueReferences.map(item => (

@@ -4,7 +4,7 @@ import {evidenceSources} from '../../data/evidence';
 
 const LeadershipEvidence = memo(() => (
   <section aria-labelledby="ownership-title" className="leadership-evidence lab-container" id="leadership">
-    <div className="leadership-story">
+    <div className="leadership-story" data-reveal>
       <p className="lab-eyebrow">TRUSTED WITH THE WHOLE PROBLEM</p>
       <h2 id="ownership-title">
         From writing the code
@@ -26,7 +26,7 @@ const LeadershipEvidence = memo(() => (
         Inside the integrity project <span aria-hidden="true">↘</span>
       </a>
     </div>
-    <figure className="leadership-letter">
+    <figure className="leadership-letter" data-reveal>
       <div className="lab-mono">
         <span>REFERENCE / MEREB TECHNOLOGIES</span>
         <span>31 OCT 2025</span>

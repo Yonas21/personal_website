@@ -23,7 +23,7 @@ import {
 export const homePageMeta: HomepageMeta = {
   title: 'Yonas Alem | Senior Full Stack Engineer',
   description:
-    'Yonas Alem is a senior full stack engineer in Addis Ababa (EAT, UTC+3). Node.js, PostgreSQL, and React. Production work across marketplace analytics, gaming, and payments. Open to remote roles.',
+    'Yonas Alem is a senior full stack engineer in Addis Ababa (EAT, UTC+3) with six years in production: Node.js, PostgreSQL, React, and AWS across payment rails, real-money gaming, and marketplace analytics. Open to remote roles.',
 };
 
 /**
@@ -109,29 +109,17 @@ export const aboutData: About = {
  * Skills section
  */
 export const skills: SkillGroup[] = [
+  {name: 'Languages', skills: ['TypeScript', 'JavaScript', 'Go', 'Python', 'PHP', 'SQL']},
+  {name: 'Backend', skills: ['Node.js', 'Express', 'FastAPI', 'Prisma', 'gRPC', 'tRPC', 'REST', 'BullMQ']},
+  {name: 'Data', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis']},
+  {name: 'Frontend', skills: ['React', 'Next.js', 'Tailwind CSS', 'Material UI']},
   {
-    name: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'PHP', 'SQL'],
-  },
-  {
-    name: 'Backend',
-    skills: ['Node.js', 'Prisma', 'gRPC', 'tRPC', 'REST', 'BullMQ'],
-  },
-  {
-    name: 'Data',
-    skills: ['PostgreSQL', 'Redis'],
-  },
-  {
-    name: 'Frontend',
-    skills: ['React', 'Next.js', 'Tailwind CSS'],
-  },
-  {
-    name: 'Cloud',
-    skills: ['AWS', 'Docker', 'GitHub Actions', 'Datadog'],
+    name: 'Cloud & DevOps',
+    skills: ['AWS (EC2, S3, Lambda)', 'Docker', 'Kubernetes', 'Nginx', 'GitHub Actions', 'Datadog', 'CloudWatch'],
   },
   {
     name: 'Integrations',
-    skills: ['Amazon SP-API', 'Amazon Ads API', 'Mastercard', 'Visa', 'Telebirr', 'OAuth 2.0'],
+    skills: ['Amazon SP-API', 'Amazon Ads API', 'Mastercard', 'Visa', 'Telebirr', 'OAuth 2.0', 'OpenAI', 'Gemini'],
   },
 ];
 
@@ -202,6 +190,13 @@ export const education: TimelineItem[] = [
         internet security.
       </p>
     ),
+  },
+  {
+    date: 'Certification',
+    company: 'Amazon Web Services',
+    location: '',
+    title: 'AWS Certified Cloud Practitioner',
+    content: <></>,
   },
 ];
 

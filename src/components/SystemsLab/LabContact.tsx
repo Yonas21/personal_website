@@ -4,8 +4,8 @@ import ContactForm from '../Sections/Contact/ContactForm';
 
 const LabContact = memo(() => (
   <section className="lab-contact lab-container lab-section" id="contact">
-    <p className="lab-eyebrow">03 / NEXT CHAPTER</p>
-    <div className="contact-grid">
+    <p className="lab-eyebrow">04 / NEXT CHAPTER</p>
+    <div className="contact-grid" data-reveal>
       <div>
         <h2>
           Got a good
@@ -27,7 +27,7 @@ const LabContact = memo(() => (
           <a href="https://www.linkedin.com/in/yonasalem21/" rel="noreferrer" target="_blank">
             LinkedIn ↗
           </a>
-          <a download="Yonas_Alem_Resume.pdf" href="/assets/resume.pdf">
+          <a download="Yonas_Alem_Senior_Software_Engineer_Resume.pdf" href="/assets/resume.pdf">
             Résumé ↓
           </a>
           <a href="tel:+251936972697">Phone ↗</a>

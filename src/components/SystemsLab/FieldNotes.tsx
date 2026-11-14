@@ -5,12 +5,15 @@ import {education, experience, skills} from '../../data/data';
 import profileImage from '../../images/profilepic.jpg';
 import References from './References';
 
+// "April 2022 – October 2025" → "2022"; the current role reads "NOW" on the rail.
+const startYear = (date: string) => date.match(/\d{4}/)?.[0] ?? '';
+
 const FieldNotes = memo(() => (
   <section className="lab-about lab-section" id="about">
     <div className="lab-container">
-      <div className="lab-section-heading">
+      <div className="lab-section-heading" data-reveal>
         <div>
-          <p className="lab-eyebrow">02 / THE ENGINEER</p>
+          <p className="lab-eyebrow">03 / THE ENGINEER</p>
           <h2>
             Curiosity, with
             <br />
@@ -24,7 +27,7 @@ const FieldNotes = memo(() => (
         </p>
       </div>
       <div className="engineer-grid">
-        <div className="engineer-profile">
+        <div className="engineer-profile" data-reveal>
           <div className="engineer-portrait">
             <Image alt="Yonas Alem" placeholder="blur" sizes="(max-width: 700px) 80vw, 320px" src={profileImage} />
             <span className="lab-mono">YONAS ALEM / ADDIS ABABA</span>
@@ -45,16 +48,23 @@ const FieldNotes = memo(() => (
             On GitHub <span>↗</span>
           </a>
         </div>
-        <div className="engineer-record" id="resume">
+        <div className="engineer-record" data-reveal id="resume">
           <div className="record-heading lab-mono">
-            <span>EXPERIENCE LOG</span>
-            <span>5+ YEARS IN PRODUCTION</span>
+            <span>INCIDENT TIMELINE / CAREER</span>
+            <span>6 YEARS IN PRODUCTION</span>
           </div>
           {experience.map((item, index) => (
-            <details className="career-entry" key={`${item.company}-${item.date}`}>
+            <details
+              className={`career-entry${index === 0 ? ' is-current' : ''}`}
+              key={`${item.company}-${item.date}`}
+              open={index === 0}>
               <summary>
-                <span className="career-index lab-mono">0{index + 1}</span>
+                <span aria-hidden="true" className="career-rail lab-mono">
+                  <span>{startYear(item.date)}</span>
+                  <i />
+                </span>
                 <span>
+                  {index === 0 && <span className="career-status lab-mono">● ACTIVE</span>}
                   <span className="career-company">{item.company}</span>
                   <span className="career-title">{item.title}</span>
                   <span className="career-date lab-mono">{item.date}</span>
@@ -69,11 +79,6 @@ const FieldNotes = memo(() => (
                   {item.note && ` / ${item.note}`}
                 </p>
                 {item.content}
-                {item.company === 'Upplai' && item.href && (
-                  <a className="lab-text-link" href={item.href} rel="noreferrer" target="_blank">
-                    View the contract project ↗
-                  </a>
-                )}
                 <ul className="lab-tags">
                   {item.technologies?.map(tech => (
                     <li key={tech}>{tech}</li>
@@ -94,7 +99,7 @@ const FieldNotes = memo(() => (
           </div>
         </div>
       </div>
-      <div className="lab-toolkit" id="skills">
+      <div className="lab-toolkit" data-reveal id="skills">
         <p className="lab-eyebrow">TOOLS OF THE TRADE</p>
         <div>
           {skills.map(group => (

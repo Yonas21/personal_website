@@ -5,7 +5,7 @@ import CaseEvidence, {caseLabels} from './CaseEvidence';
 
 const CaseStudies = memo(() => (
   <section className="lab-work lab-container lab-section" id="portfolio">
-    <div className="lab-section-heading">
+    <div className="lab-section-heading" data-reveal>
       <div>
         <p className="lab-eyebrow">01 / SELECTED INVESTIGATIONS</p>
         <h2>
@@ -19,11 +19,11 @@ const CaseStudies = memo(() => (
     </div>
     <div className="case-grid">
       {supportedCases.map((item, index) => (
-        <article className="case-file" id={`case-0${index + 1}`} key={item.title}>
+        <article className="case-file" data-reveal id={`case-0${index + 1}`} key={item.title}>
           <div className="case-top lab-mono">
             <span>CASE / 0{index + 1}</span>
             <span>{caseLabels[index]}</span>
-            <span aria-hidden="true">↗</span>
+            <span className="case-stamp">RESOLVED</span>
           </div>
           <CaseEvidence index={index} />
           <div className="case-body">

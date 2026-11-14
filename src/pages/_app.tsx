@@ -3,11 +3,15 @@ import '../globalStyles.scss';
 import '../styles/lab-base.scss';
 import '../styles/lab-hero.scss';
 import '../styles/lab-explorer.scss';
+import '../styles/lab-replay.scss';
 import '../styles/lab-evidence.scss';
 import '../styles/lab-cases.scss';
 import '../styles/lab-profile.scss';
 import '../styles/lab-contact.scss';
 import '../styles/lab-leadership.scss';
+import '../styles/lab-projects.scss';
+import '../styles/lab-palette.scss';
+import '../styles/lab-motion.scss';
 
 import type {AppProps} from 'next/app';
 import {IBM_Plex_Mono, Instrument_Serif, Outfit} from 'next/font/google';

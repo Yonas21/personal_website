@@ -1,15 +1,16 @@
 import {TimelineItem} from './dataDef';
 
+// Source of truth: public/assets/resume.pdf. Keep wording and figures in sync with it.
 export const experience: TimelineItem[] = [
   {
     date: 'December 2025 – Present',
     company: 'TPK Synergy Limited',
     location: 'Remote',
     title: 'Senior Full Stack Engineer',
+    note: 'Amazon seller analytics: marketplace, FBA, finance, PPC, inventory',
     technologies: ['Node.js', 'PostgreSQL', 'BullMQ', 'Redis', 'React', 'Amazon SP-API'],
     content: (
       <ul>
-        <li>Amazon seller analytics covering marketplace analytics, FBA, finance, PPC, and inventory.</li>
         <li>
           Diagnosed a production failure where recurring sync jobs silently stopped after each deploy; traced it through
           BullMQ job state, ioredis connections, Node.js process lifecycle, and Railway scheduler behavior, then added
@@ -21,7 +22,7 @@ export const experience: TimelineItem[] = [
         </li>
         <li>
           Extended the platform to UK and EU marketplaces by threading marketplace and currency context through every
-          service, including VAT-aware margin calculations.
+          service, including VAT-aware margin calculations and region-specific marketplace logic.
         </li>
         <li>
           Cut dashboard load times by moving expensive aggregations from application code into SQL and removing
@@ -35,18 +36,27 @@ export const experience: TimelineItem[] = [
           Corrected financial and inventory figures by sourcing fees and costs from authoritative Amazon endpoints
           instead of incomplete downstream records.
         </li>
+        <li>
+          Built dashboard features including Top Sellers search and export, performance metrics, disbursement views, FBA
+          shipment workflows, and multi-marketplace settings.
+        </li>
       </ul>
     ),
   },
   {
-    date: 'April 2022 – November 2025',
+    date: 'April 2022 – October 2025',
     company: 'Mereb Technologies',
     location: 'Addis Ababa, Ethiopia',
-    title: 'Senior Software Engineer',
+    title: 'Lead Full Stack Developer',
+    note: 'Full Stack → Senior → Lead',
     technologies: ['PostgreSQL', 'gRPC', 'PHP', 'React', 'AWS', 'Datadog'],
     content: (
       <ul>
         <li>Owned a production real-money gaming platform end to end: loyalty, payouts, fraud, and reporting.</li>
+        <li>
+          Led full-lifecycle delivery of a software integrity and security suite for a major client, including a diff
+          tool and source-file hashing, coordinating directly with the client and a team of developers.
+        </li>
         <li>
           Improved platform performance ~30% through database indexing, read/write separation, system-wide caching,
           pagination, transactional operations, and a redesign of the status-checking system.
@@ -66,6 +76,11 @@ export const experience: TimelineItem[] = [
         <li>
           Built fraud monitoring that scored gameplay activity, balances, wins and losses, active days, and transaction
           behavior to flag suspicious deposit and withdrawal patterns.
+        </li>
+        <li>Automated game validation, reporting, and S3 cold-storage backups, cutting manual verification ~60%.</li>
+        <li>
+          Ran deployments and monitoring across test and production with Datadog, CloudWatch, EC2, load balancers, and
+          proxy-based traffic management.
         </li>
         <li>Mentored 3 junior engineers on API development, debugging, code quality, and system design.</li>
       </ul>
@@ -96,27 +111,7 @@ export const experience: TimelineItem[] = [
           Rebuilt API validation in Zod without changing existing application behavior, and wrote unit and integration
           tests reaching ~85% coverage on migrated code.
         </li>
-      </ul>
-    ),
-  },
-  {
-    date: 'Contract',
-    company: 'Autobridge Systems',
-    location: 'Addis Ababa, Ethiopia',
-    title: 'Backend Engineer (Contract)',
-    note: 'Government constituent platform',
-    technologies: ['PostgreSQL', 'Node.js', 'Encryption'],
-    content: (
-      <ul>
-        <li>
-          Backend for complaints, document approvals, and internal communication, with access control and encryption
-          around sensitive constituent data.
-        </li>
-        <li>
-          Traced multi-minute slowdowns on incoming email records to missing indexes and improved those operations by
-          more than 10x.
-        </li>
-        <li>Integrated AI services for threat detection and message classification in communication workflows.</li>
+        <li>Built React and Tailwind CSS dashboards for reporting and data visualization.</li>
       </ul>
     ),
   },
@@ -126,12 +121,12 @@ export const experience: TimelineItem[] = [
     location: 'Addis Ababa, Ethiopia',
     title: 'Frontend Developer',
     href: 'https://play.google.com/store/apps/details?id=com.eaglelionsystems.nedaj',
-    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Payment APIs'],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Material UI', 'Payment APIs'],
     content: (
       <ul>
         <li>
-          Integrated Mastercard, Visa, Telebirr, and commercial bank payment APIs on the client of products that have
-          handled more than 3 billion ETB and 100K+ downloads.
+          Integrated Mastercard, Visa, Telebirr, and commercial bank payment APIs into products with 100K+ downloads and
+          more than 3 billion ETB in transaction volume.
         </li>
         <li>
           Implemented payment workflows covering transaction states, callbacks, failures, retries, verification, and
@@ -145,22 +140,11 @@ export const experience: TimelineItem[] = [
           Raised the GTmetrix score from 45 to 97 and reduced page load times ~25% through code splitting, lazy loading,
           and asset optimization.
         </li>
+        <li>
+          Built responsive React and Next.js interfaces with Tailwind CSS and Material UI, connected to backend APIs and
+          external services.
+        </li>
       </ul>
-    ),
-  },
-  {
-    date: 'Contract',
-    company: 'Upplai',
-    location: 'Remote',
-    title: 'Contract Software Engineer',
-    note: 'AI resume platform · client project',
-    href: 'https://www.upwork.com/freelancers/~01682245c0c04d20d0?p=1931660965484498944',
-    technologies: ['Vue.js', 'Ruby', 'PostgreSQL', 'Tailwind CSS'],
-    content: (
-      <p>
-        Worked on a platform for tailoring resumes to job descriptions, generating cover letters, and providing ATS
-        scoring. Delivered as contract work, with the project recorded in my Upwork portfolio.
-      </p>
     ),
   },
 ];
