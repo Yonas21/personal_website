@@ -86,11 +86,6 @@
   line-height: 1.65;
   color: rgb(var(--color-fg-muted));
 }
-.lab-hero-domains {
-  margin-top: 21px;
-  font-size: 9px;
-  color: rgb(var(--color-fg-subtle));
-}
 .lab-actions {
   display: flex;
   align-items: center;
@@ -199,4 +194,34 @@
   .lab-hero-bottom {
     font-size: 8px;
   }
+}
+// Who, in the first line: name, role, years.
+.lab-hero-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 22px;
+  font-size: 19px;
+  letter-spacing: -0.2px;
+}
+.lab-hero-name .lab-mono {
+  color: rgb(var(--color-accent));
+}
+.lab-hero-now {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-fg-muted));
+}
+.lab-hero-now span {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  border: 1px solid #6f9a5f;
+  color: #a9dc93;
 }

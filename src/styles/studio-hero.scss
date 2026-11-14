@@ -1,0 +1,173 @@
+.s-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: 110px 120px;
+}
+.s-hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: var(--s-muted);
+}
+.s-hello [lang='am'] {
+  font-family: 'Noto Sans Ethiopic', 'Kefa', 'Nyala', 'Ebrima', var(--font-outfit), sans-serif;
+}
+.s-wave {
+  display: inline-block;
+  transform-origin: 70% 80%;
+  animation: s-wave 2.2s ease-in-out 0.5s 2;
+}
+@keyframes s-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+.s-hero h1 {
+  margin-top: 14px;
+  font-family: var(--s-head);
+  font-size: clamp(72px, 11vw, 150px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.s-role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+}
+.s-chip-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.s-chip-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.s-chip-icon.is-lg {
+  width: 60px;
+  height: 60px;
+}
+.s-chip-icon.is-lg svg {
+  width: 24px;
+  height: 24px;
+}
+.s-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.s-role-pill svg {
+  width: 18px;
+  height: 18px;
+}
+.s-tagline {
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--s-muted);
+}
+.s-hero .s-cta {
+  margin-top: 36px;
+}
+.s-hero-meta {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--s-muted);
+}
+
+// Status page widget.
+.s-status {
+  width: min(440px, 100%);
+  margin-top: 64px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--s-alt);
+  text-align: left;
+}
+.s-status-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.s-status-head i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  transition: background 300ms ease;
+}
+.s-status-head .is-ok {
+  background: #3fb26b;
+}
+.s-status-head .is-warn {
+  background: #f0a43a;
+}
+.s-status-bars {
+  display: flex;
+  gap: 3px;
+  margin-top: 12px;
+}
+.s-status-bars span {
+  flex: 1;
+  height: 28px;
+  border-radius: 3px;
+  background: #3fb26b;
+  opacity: 0.85;
+  transition: background 400ms ease;
+}
+.s-status-bars span.is-down {
+  background: #f0a43a;
+  animation: s-blink 0.8s steps(1) infinite;
+}
+@keyframes s-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 640px) {
+  .s-hero {
+    padding-block: 64px 80px;
+  }
+  .s-role {
+    gap: 8px;
+  }
+  .s-chip-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .s-role-pill {
+    padding: 0 16px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+  .s-tagline {
+    font-size: 17px;
+  }
+}

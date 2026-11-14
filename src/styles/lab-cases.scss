@@ -173,3 +173,103 @@
     height: 220px;
   }
 }
+
+// Lead case: full width, evidence beside the story.
+.case-file.is-lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.case-file.is-lead .case-top {
+  grid-column: 1 / -1;
+}
+.case-file.is-lead .case-visual {
+  height: auto;
+  min-height: 100%;
+}
+.case-file.is-lead .case-body {
+  padding: 40px;
+}
+// Compact log for the remaining cases.
+.case-more {
+  margin-top: 56px;
+}
+.case-more ol {
+  border-top: 1px solid rgb(var(--color-line) / 0.3);
+}
+.case-more li {
+  display: grid;
+  grid-template-columns: 110px 1.1fr 1.3fr 220px;
+  gap: 28px;
+  align-items: start;
+  padding-block: 26px;
+  border-bottom: 1px solid rgb(var(--color-line) / 0.16);
+}
+.case-more-index {
+  font-size: 10px;
+  color: rgb(var(--color-accent));
+}
+.case-more-index span {
+  font-size: 8px;
+  color: rgb(var(--color-fg-subtle));
+}
+.case-more h3 {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+.case-more-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgb(var(--color-fg-subtle));
+}
+.case-more-outcome {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgb(var(--color-fg-muted));
+}
+.case-more li .lab-text-link {
+  justify-self: end;
+  font-size: 12px;
+  min-height: 0;
+}
+.case-more-private {
+  justify-self: end;
+  text-align: right;
+  font-size: 8px;
+  color: rgb(var(--color-fg-subtle));
+}
+@media (max-width: 1000px) {
+  .case-more li {
+    grid-template-columns: 80px 1fr;
+    gap: 12px 20px;
+  }
+  .case-more-outcome,
+  .case-more li .lab-text-link,
+  .case-more-private {
+    grid-column: 2;
+    justify-self: start;
+    text-align: left;
+  }
+}
+@media (max-width: 800px) {
+  .case-file.is-lead {
+    grid-template-columns: 1fr;
+  }
+  .case-file.is-lead .case-visual {
+    height: 240px;
+  }
+  .case-file.is-lead .case-body {
+    padding: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .case-more li {
+    grid-template-columns: 1fr;
+  }
+  .case-more-outcome,
+  .case-more li .lab-text-link,
+  .case-more-private {
+    grid-column: 1;
+  }
+}

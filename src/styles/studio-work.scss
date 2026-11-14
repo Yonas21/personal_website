@@ -1,0 +1,235 @@
+// Chips sit on cards of either colour, so they use an outline rather than a fill.
+.s-card .s-stack li,
+.s-work .s-stack li {
+  background: transparent;
+  border: 1px solid var(--s-line);
+}
+
+// Selected work.
+.s-work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.s-work {
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  background: var(--s-alt);
+  overflow: hidden;
+  transition: transform 220ms ease;
+}
+.s-work:hover {
+  transform: translateY(-4px);
+}
+.s-work-visual {
+  margin: 10px 10px 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.s-work-visual .case-visual {
+  height: 230px;
+}
+.s-work-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 26px 30px 24px;
+}
+.s-work-body h3 {
+  margin-top: 8px;
+  font-family: var(--s-head);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.s-work-body > p:not(.s-eyebrow) {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--s-muted);
+}
+.s-work-body .s-outcome {
+  margin-bottom: 8px;
+}
+.s-work-body > :last-child {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.s-subhead {
+  margin: 80px 0 28px;
+  text-align: center;
+  font-family: var(--s-head);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.s-side-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+}
+.s-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.s-side.is-featured {
+  background: var(--s-ink);
+  color: var(--s-ink-fg);
+}
+.s-side.is-featured strong {
+  color: inherit;
+}
+.s-side.is-featured .s-stack li {
+  border-color: color-mix(in srgb, var(--s-ink-fg) 25%, transparent);
+}
+.s-side.is-featured .s-cta {
+  background: var(--s-ink-fg);
+  color: var(--s-ink);
+}
+.s-side h3 {
+  margin-top: 18px;
+  font-family: var(--s-head);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.s-side-tag {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+.s-side > p:not(.s-side-tag) {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  opacity: 0.75;
+}
+.s-side .s-cta {
+  margin-top: 26px;
+}
+
+// Playground.
+.s-play {
+  max-width: 640px;
+  margin-inline: auto;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgb(13 15 23 / 0.18);
+}
+
+// How I work.
+.s-method {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.s-method li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 26px 36px;
+  border-radius: 32px;
+  background: #0d0f17;
+  color: #f2f3f5;
+}
+.s-trace {
+  align-self: stretch;
+  padding: 18px 20px 38px;
+  border-radius: 20px;
+  background: #1b1f2a;
+  color: #a9b0c0;
+  font-family: var(--font-ibm-plex), monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: left;
+  white-space: pre;
+  overflow-x: auto;
+}
+.s-method-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0d0f17;
+  box-shadow: 0 0 0 6px #0d0f17;
+}
+.s-method-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.s-method h3 {
+  margin-top: 18px;
+  font-family: var(--s-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.s-method p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c3c7d1;
+}
+
+// Ways to work together.
+.s-engage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.s-engage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.s-engage-card h3 {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.s-engage-card p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--s-muted);
+}
+.s-engage-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 26px;
+}
+.s-engage-pill {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--s-line);
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  .s-work-grid,
+  .s-side-grid,
+  .s-method,
+  .s-engage {
+    grid-template-columns: 1fr;
+  }
+  .s-method li + li {
+    margin-top: 6px;
+  }
+}

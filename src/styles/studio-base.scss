@@ -1,0 +1,301 @@
+.studio {
+  --s-bg: #ffffff;
+  --s-alt: #f6f6f7;
+  --s-card: #ffffff;
+  --s-card-alt: #f6f6f7;
+  --s-fg: #0d0f17;
+  --s-muted: #5d6170;
+  --s-line: rgb(13 15 23 / 0.08);
+  --s-ink: #0d0f17;
+  --s-ink-fg: #ffffff;
+  --s-accent: #e0592f;
+  --s-peach: #fdf0e4;
+  --s-lavender: #efeefd;
+  --s-sky: #e6f1fd;
+  --s-mint: #e5f7ec;
+  --s-head: 'Bricolage Grotesque', var(--font-outfit), sans-serif;
+  background: var(--s-bg);
+  color: var(--s-fg);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  min-height: 100vh;
+}
+.dark .studio {
+  --s-bg: #0d0f14;
+  --s-alt: #13161d;
+  --s-card: #1a1e27;
+  --s-card-alt: #1a1e27;
+  --s-fg: #f2f3f5;
+  --s-muted: #a4a9b6;
+  --s-line: rgb(255 255 255 / 0.09);
+  --s-ink: #f2f3f5;
+  --s-ink-fg: #0d0f14;
+  --s-accent: #ff8a5c;
+  --s-peach: #3a281d;
+  --s-lavender: #262540;
+  --s-sky: #1b2b3d;
+  --s-mint: #18322a;
+}
+.studio [id] {
+  scroll-margin-top: 96px;
+}
+.studio :focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 3px;
+}
+// :where keeps this at zero specificity so reused widgets (explorer, case visuals) keep their own colours.
+:where(.studio) strong {
+  font-weight: 600;
+  color: var(--s-fg);
+}
+.s-wrap {
+  width: min(1240px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.s-muted {
+  color: var(--s-muted);
+}
+.s-small {
+  font-size: 13px;
+}
+.s-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.tint-peach {
+  background: var(--s-peach);
+}
+.tint-lavender {
+  background: var(--s-lavender);
+}
+.tint-sky {
+  background: var(--s-sky);
+}
+.tint-mint {
+  background: var(--s-mint);
+}
+
+// Navigation.
+.s-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--s-bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+.s-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 84px;
+}
+.s-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--s-head);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.s-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--s-ink);
+  color: var(--s-ink-fg);
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+.s-dot {
+  color: var(--s-accent);
+}
+.s-nav-pill {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--s-alt);
+}
+.s-nav-pill a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  transition: background 160ms ease;
+}
+.s-nav-pill a:hover {
+  background: var(--s-card);
+}
+.s-nav-pill svg,
+.s-pill-btn svg,
+.s-ghost-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.s-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.s-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 160ms ease;
+}
+.s-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.s-icon-btn.is-ink {
+  background: var(--s-ink);
+  color: var(--s-ink-fg);
+}
+.s-icon-btn:hover {
+  transform: scale(1.06);
+}
+.s-pill-btn,
+.s-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  background: var(--s-alt);
+  transition: background 160ms ease;
+}
+.s-ghost-btn {
+  background: var(--s-card);
+  border: 1px solid var(--s-line);
+}
+.s-pill-btn:hover,
+.s-ghost-btn:hover {
+  background: var(--s-lavender);
+}
+.s-ghost-btn.is-dark {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.25);
+  color: #fff;
+}
+.s-ghost-btn.is-dark:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+// Buttons and links.
+.s-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--s-ink);
+  color: var(--s-ink-fg);
+  font-size: 16px;
+  font-weight: 500;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.s-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(13 15 23 / 0.18);
+}
+.s-cta svg {
+  width: 16px;
+  height: 16px;
+}
+.s-cta.is-small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.s-cta.is-light {
+  background: #fff;
+  color: #0d0f17;
+}
+.s-cta-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4fc27a;
+  box-shadow: 0 0 0 4px rgb(79 194 122 / 0.25);
+}
+.s-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--s-line);
+  text-underline-offset: 5px;
+}
+.s-link:hover {
+  color: var(--s-accent);
+}
+.s-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+// Sections and titles.
+.s-section {
+  padding-block: 120px;
+}
+.s-section.is-alt {
+  background: var(--s-alt);
+  --s-card-alt: var(--s-bg);
+}
+.s-title {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.s-title h2,
+.s-tools-center h2 {
+  font-family: var(--s-head);
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.s-title p,
+.s-tools-center p {
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--s-muted);
+}
+.s-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+@media (max-width: 960px) {
+  .s-nav-pill {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .s-section {
+    padding-block: 80px;
+  }
+  .s-nav-row {
+    min-height: 68px;
+  }
+  .s-pill-btn {
+    padding: 0 14px;
+  }
+}

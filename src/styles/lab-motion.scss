@@ -31,3 +31,17 @@
     display: none;
   }
 }
+
+// The one primary call to action, repeated in the header.
+.systems-lab .lab-nav nav a.nav-cta {
+  padding: 0 14px;
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-accent-fg));
+}
+.systems-lab .lab-nav nav a.nav-cta:hover {
+  background: rgb(var(--color-accent-hover));
+  color: rgb(var(--color-accent-fg));
+}
+.lab-nav nav a.nav-cta span {
+  color: inherit;
+}
