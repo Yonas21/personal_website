@@ -1,0 +1,33 @@
+// Scroll reveal: only active once useReveal has run (`reveal-ready`), so no-JS visitors see everything.
+.reveal-ready [data-reveal] {
+  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-ready [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal-ready .case-grid > [data-reveal]:nth-child(even),
+.reveal-ready .project-grid > [data-reveal]:nth-child(odd):not(:first-child) {
+  transition-delay: 120ms;
+}
+
+// Highlight a section the command palette just jumped to.
+.is-flash {
+  animation: lab-flash 1.5s ease-out;
+}
+@keyframes lab-flash {
+  0%,
+  30% {
+    box-shadow: 0 0 0 2px rgb(var(--color-accent) / 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 2px rgb(var(--color-accent) / 0);
+  }
+}
+
+// Mobile header: the palette ("MENU") replaces the section links.
+@media (max-width: 640px) {
+  .lab-nav nav .nav-optional {
+    display: none;
+  }
+}

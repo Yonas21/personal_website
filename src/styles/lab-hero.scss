@@ -1,3 +1,42 @@
+// Control-room band: always uses the dark palette, whatever the site theme is.
+.lab-hero-band {
+  --color-page: 18 21 19;
+  --color-elevated: 29 32 30;
+  --color-surface: 38 41 38;
+  --color-fg: 240 237 225;
+  --color-fg-muted: 181 184 172;
+  --color-fg-subtle: 155 160 148;
+  --color-line: 240 237 225;
+  --color-accent: 247 133 94;
+  --color-accent-hover: 255 166 134;
+  --color-accent-fg: 24 26 23;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: rgb(var(--color-fg));
+  background-color: rgb(var(--color-page));
+  background-image: radial-gradient(circle at 78% 38%, rgb(247 133 94 / 0.12), transparent 42%),
+    radial-gradient(rgb(240 237 225 / 0.07) 1px, transparent 1px);
+  background-size: auto, 22px 22px;
+  border-bottom: 1px solid rgb(240 237 225 / 0.1);
+}
+.hero-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(247 133 94 / 0.05), transparent);
+  animation: hero-scan 9s linear infinite;
+}
+@keyframes hero-scan {
+  from {
+    transform: translateY(-140px);
+  }
+  to {
+    transform: translateY(1100px);
+  }
+}
 .lab-hero-meta {
   display: flex;
   justify-content: space-between;
@@ -5,18 +44,32 @@
   padding-top: 35px;
   color: rgb(var(--color-fg-muted));
 }
+.lab-local-time strong {
+  font-weight: 500;
+  color: rgb(var(--color-fg));
+}
+.lab-status-dot.is-live {
+  background: #9fd08a;
+  box-shadow: 0 0 0 0 rgb(159 208 138 / 0.5);
+  animation: live-pulse 2.4s ease-out infinite;
+}
+@keyframes live-pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgb(159 208 138 / 0);
+  }
+}
 .lab-hero-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
   gap: 64px;
-  padding-block: 64px 70px;
+  padding-block: 60px 64px;
 }
 .lab-hero-copy h1 {
-  font-size: clamp(58px, 6.2vw, 92px);
-  line-height: 0.98;
+  font-size: clamp(60px, 6.6vw, 104px);
+  line-height: 0.95;
   font-weight: 400;
-  letter-spacing: -4.5px;
+  letter-spacing: -0.05em;
 }
 .lab-hero-copy h1 em {
   color: rgb(var(--color-accent));
@@ -28,7 +81,7 @@
 }
 .lab-intro {
   margin-top: 30px;
-  max-width: 400px;
+  max-width: 440px;
   font-size: 18px;
   line-height: 1.65;
   color: rgb(var(--color-fg-muted));
@@ -47,24 +100,23 @@
 }
 .lab-proof-strip {
   display: grid;
-  grid-template-columns: 0.8fr 1fr 1.2fr 1.2fr;
-  border-block: 1px solid rgb(var(--color-line) / 0.2);
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid rgb(var(--color-line) / 0.16);
   padding-block: 26px;
   gap: 26px;
-  align-items: center;
 }
-.lab-proof-strip > div {
+.lab-proof-strip > div + div {
   padding-left: 28px;
-  border-left: 1px solid rgb(var(--color-line) / 0.2);
+  border-left: 1px solid rgb(var(--color-line) / 0.16);
 }
 .lab-proof-strip strong {
   font-weight: 400;
-  font-size: clamp(26px, 2.8vw, 39px);
+  font-size: clamp(26px, 2.8vw, 40px);
   line-height: 1.2;
   letter-spacing: -1px;
 }
 .lab-proof-strip strong span {
-  font-size: 0.65em;
+  font-size: 0.6em;
   color: rgb(var(--color-fg-subtle));
 }
 .lab-proof-strip div p {
@@ -76,17 +128,22 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 20px;
+  padding-block: 20px 28px;
   color: rgb(var(--color-fg-subtle));
   font-size: 9px;
+}
+.lab-hero-bottom kbd {
+  font-family: inherit;
+  padding: 2px 6px;
+  border: 1px solid rgb(var(--color-line) / 0.3);
+  color: rgb(var(--color-fg));
 }
 @media (max-width: 1100px) {
   .lab-hero-grid {
     gap: 30px;
   }
   .lab-hero-copy h1 {
-    font-size: 66px;
-    letter-spacing: -3px;
+    font-size: 70px;
   }
 }
 @media (max-width: 800px) {
@@ -95,7 +152,7 @@
     gap: 50px;
   }
   .lab-hero-copy h1 {
-    font-size: clamp(58px, 10vw, 90px);
+    font-size: clamp(58px, 11vw, 90px);
   }
   .lab-intro {
     max-width: 490px;
@@ -103,9 +160,12 @@
   .lab-proof-strip {
     grid-template-columns: 1fr 1fr;
   }
-  .lab-proof-strip > div {
+  .lab-proof-strip > div + div {
     padding-left: 0;
     border-left: 0;
+  }
+  .hero-kbd-hint {
+    display: none;
   }
 }
 @media (max-width: 480px) {

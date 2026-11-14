@@ -21,9 +21,17 @@
   color: rgb(var(--color-fg-muted));
   font-size: 9px;
 }
-.case-top span:last-child {
-  font-size: 18px;
+.case-stamp {
+  padding: 3px 7px;
+  border: 1px solid rgb(var(--color-accent) / 0.6);
   color: rgb(var(--color-accent));
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  transform: rotate(-4deg);
+  transition: transform 200ms ease;
+}
+.case-file:hover .case-stamp {
+  transform: rotate(0deg) scale(1.05);
 }
 .case-visual {
   position: relative;

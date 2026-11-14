@@ -1,0 +1,151 @@
+// Replay: diagram reacts to the run, console prints the incident log.
+.system-diagram[data-state='broken'] .circuit-accent {
+  stroke: #e0574a;
+  animation-play-state: paused;
+}
+.system-diagram[data-state='broken'] .circuit-terminal {
+  fill: #e0574a;
+}
+.system-diagram[data-state='fixed'] .circuit-accent {
+  stroke: #9fd08a;
+  animation-duration: 2.4s;
+}
+.system-diagram[data-state='fixed'] .circuit-terminal {
+  fill: #9fd08a;
+}
+.explorer-run {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 14px;
+}
+.explorer-run > span {
+  color: #a7ae9d;
+  font-size: 8px;
+  margin-right: 6px;
+}
+.explorer-run button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #c1c5b7;
+  border: 1px dashed #555e4e;
+}
+.explorer-run button:hover {
+  border-style: solid;
+  color: #f0ede1;
+}
+.explorer-run button:first-of-type[aria-pressed='true'] {
+  border: 1px solid #e0574a;
+  color: #ff9d92;
+}
+.explorer-run button:last-of-type[aria-pressed='true'] {
+  border: 1px solid #9fd08a;
+  color: #c3eab2;
+}
+.explorer-console {
+  position: absolute;
+  inset: 12px 16px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: rgb(18 21 19 / 0.94);
+  border: 1px solid #41463e;
+  animation: console-in 180ms ease-out;
+}
+.explorer-console.is-broken {
+  border-top: 2px solid #e0574a;
+}
+.explorer-console.is-fixed {
+  border-top: 2px solid #9fd08a;
+}
+.console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 4px 12px;
+  border-bottom: 1px solid #30352e;
+  color: #a7ae9d;
+  font-size: 8px;
+}
+.console-head button {
+  min-width: 32px;
+  min-height: 28px;
+  font-size: 16px;
+  color: #a7ae9d;
+}
+.console-head button:hover {
+  color: #f0ede1;
+}
+.explorer-console ol {
+  padding: 10px 12px;
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: #d4d8ca;
+  overflow-y: auto;
+}
+.explorer-console li {
+  display: flex;
+  gap: 12px;
+  animation: console-in 160ms ease-out;
+}
+.explorer-console li > span {
+  flex: 0 0 48px;
+  color: #6f7768;
+}
+.explorer-console .tone-dim {
+  color: #8d9483;
+}
+.explorer-console .tone-bad {
+  color: #ff8a7d;
+}
+.explorer-console .tone-ok {
+  color: #a9dc93;
+}
+.console-cursor::before {
+  content: '▍';
+  color: #f7855e;
+  animation: console-blink 0.9s steps(1) infinite;
+}
+@keyframes console-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes console-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (max-width: 400px) {
+  .explorer-console {
+    inset: 8px;
+  }
+  .explorer-console ol {
+    font-size: 9.5px;
+  }
+  .explorer-console li {
+    gap: 8px;
+  }
+  .explorer-console li > span {
+    flex-basis: 40px;
+  }
+}
+// Until the first replay, nudge visitors toward the "broken" run.
+.explorer-run.is-hint > span {
+  flex-basis: 100%;
+  color: #f7855e;
+  margin-bottom: 2px;
+}
+.explorer-run.is-hint button:first-of-type {
+  border: 1px solid #80523e;
+  color: #ffab8e;
+  animation: run-hint 2.4s ease-in-out infinite;
+}
+@keyframes run-hint {
+  50% {
+    box-shadow: 0 0 0 4px rgb(247 133 94 / 0.14);
+  }
+}

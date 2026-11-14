@@ -50,12 +50,26 @@
   font-size: 9px;
   color: rgb(var(--color-fg-subtle));
 }
+.engineer-record {
+  position: relative;
+}
+// The timeline rail: one continuous line through every entry's node.
 .career-entry {
-  border-bottom: 1px solid rgb(var(--color-line) / 0.2);
+  position: relative;
+  border-bottom: 1px solid rgb(var(--color-line) / 0.14);
+}
+.career-entry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 58px;
+  width: 1px;
+  background: rgb(var(--color-line) / 0.2);
 }
 .career-entry summary {
   display: grid;
-  grid-template-columns: 25px 1fr 20px;
+  grid-template-columns: 66px 1fr 20px;
   gap: 20px;
   padding-block: 25px;
   list-style: none;
@@ -64,9 +78,43 @@
 .career-entry summary:hover {
   color: rgb(var(--color-accent));
 }
-.career-index {
+.career-rail {
+  position: relative;
+  padding-top: 8px;
+  color: rgb(var(--color-fg-subtle));
+  font-size: 10px;
+}
+.career-rail i {
+  position: absolute;
+  top: 10px;
+  left: 54px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--color-elevated));
+  border: 1px solid rgb(var(--color-line) / 0.5);
+}
+.career-entry[open] .career-rail i,
+.career-entry summary:hover .career-rail i {
+  background: rgb(var(--color-accent));
+  border-color: rgb(var(--color-accent));
+}
+.career-entry.is-current .career-rail {
   color: rgb(var(--color-accent));
-  padding-top: 6px;
+}
+.career-entry.is-current .career-rail i {
+  background: #9fd08a;
+  border-color: #9fd08a;
+  animation: live-pulse 2.4s ease-out infinite;
+}
+.career-status {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 8px;
+  color: #4f7a40;
+}
+.dark .career-status {
+  color: #a9dc93;
 }
 .career-company {
   display: block;
@@ -87,7 +135,7 @@
   color: rgb(var(--color-fg-subtle));
 }
 .career-content {
-  padding: 0 20px 28px 45px;
+  padding: 0 20px 28px 86px;
   font-size: 14px;
   line-height: 1.75;
   color: rgb(var(--color-fg-muted));
@@ -178,9 +226,23 @@
     gap: 40px;
   }
   .career-entry summary {
+    grid-template-columns: 48px 1fr 20px;
     gap: 12px;
   }
-  .career-content {
-    padding-left: 37px;
+  .career-entry::before {
+    left: 42px;
   }
+  .career-rail i {
+    left: 38px;
+  }
+  .career-content {
+    padding: 0 0 24px 60px;
+  }
+}
+// Keep the +/× glyph pinned to the first line; a stretched box would swing sideways when rotated.
+.career-plus {
+  align-self: start;
+  line-height: 1;
+  padding-top: 4px;
+  text-align: center;
 }
