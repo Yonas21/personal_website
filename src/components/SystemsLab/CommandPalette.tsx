@@ -69,7 +69,7 @@ const CommandPalette = memo(({open, onClose}: Props) => {
       } else if (action.kind === 'theme') {
         toggleTheme();
       } else if (action.kind === 'replay') {
-        scrollToTarget('#hero');
+        scrollToTarget('#playground');
         window.dispatchEvent(new CustomEvent(REPLAY_EVENT, {detail: {system: 0, mode: 'broken'}}));
       } else if (action.kind === 'link') {
         const a = document.createElement('a');

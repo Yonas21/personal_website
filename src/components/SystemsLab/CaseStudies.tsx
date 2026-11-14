@@ -3,23 +3,35 @@ import {memo} from 'react';
 import {supportedCases} from '../../data/evidence';
 import CaseEvidence, {caseLabels} from './CaseEvidence';
 
+// A few strong examples up front; the rest stay one glance away as a compact log.
+const FEATURED = 3;
+const featured = supportedCases.slice(0, FEATURED);
+const more = supportedCases.slice(FEATURED);
+
 const CaseStudies = memo(() => (
   <section className="lab-work lab-container lab-section" id="portfolio">
     <div className="lab-section-heading" data-reveal>
       <div>
         <p className="lab-eyebrow">01 / SELECTED INVESTIGATIONS</p>
         <h2>
-          Behind the <em>build.</em>
+          Three problems,
+          <br />
+          <em>solved properly.</em>
         </h2>
       </div>
       <p>
         The interesting part is rarely the happy path.
-        <br />A few problems I’ve worked through in production.
+        <br />
+        Each one broke in production. Each fix held.
       </p>
     </div>
     <div className="case-grid">
-      {supportedCases.map((item, index) => (
-        <article className="case-file" data-reveal id={`case-0${index + 1}`} key={item.title}>
+      {featured.map((item, index) => (
+        <article
+          className={`case-file${index === 0 ? ' is-lead' : ''}`}
+          data-reveal
+          id={`case-0${index + 1}`}
+          key={item.title}>
           <div className="case-top lab-mono">
             <span>CASE / 0{index + 1}</span>
             <span>{caseLabels[index]}</span>
@@ -57,6 +69,35 @@ const CaseStudies = memo(() => (
           </div>
         </article>
       ))}
+    </div>
+    <div className="case-more" data-reveal>
+      <p className="lab-eyebrow">MORE CASE FILES</p>
+      <ol>
+        {more.map((item, offset) => {
+          const index = FEATURED + offset;
+          return (
+            <li id={`case-0${index + 1}`} key={item.title}>
+              <span className="case-more-index lab-mono">
+                0{index + 1}
+                <br />
+                <span>{caseLabels[index]}</span>
+              </span>
+              <div>
+                <h3>{item.title}</h3>
+                <p className="case-more-sub">{item.subtitle}</p>
+              </div>
+              <p className="case-more-outcome">{item.result}</p>
+              {item.url ? (
+                <a className="lab-text-link" href={item.url} rel="noreferrer" target="_blank">
+                  {item.urlLabel} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span className="case-more-private lab-mono">PRIVATE · WALKTHROUGH ON A CALL</span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </div>
   </section>
 ));

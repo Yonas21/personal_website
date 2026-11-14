@@ -1,0 +1,228 @@
+// Cards shared by every section.
+.s-card {
+  border-radius: 32px;
+  background: var(--s-card-alt);
+  padding: 36px;
+}
+.s-eyebrow {
+  font-size: 13px;
+  color: var(--s-accent);
+  font-weight: 500;
+}
+.s-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.s-stack li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--s-alt);
+  font-size: 13px;
+}
+.s-section.is-alt .s-stack li {
+  background: var(--s-alt);
+}
+.s-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--s-alt);
+  font-size: 12px;
+  font-weight: 500;
+}
+.s-badge.is-live {
+  background: var(--s-mint);
+  color: #1f7a45;
+}
+.dark .s-badge.is-live {
+  color: #8fe0ae;
+}
+
+// Experience.
+.s-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.s-tabs button {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--s-bg);
+  font-size: 15px;
+  transition: background 160ms ease, color 160ms ease;
+}
+.s-tabs button[aria-pressed='true'] {
+  background: var(--s-ink);
+  color: var(--s-ink-fg);
+}
+.s-exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.s-exp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--s-head);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.s-monogram {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.s-exp h3 {
+  margin-top: 22px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.s-exp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.s-exp-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.s-exp-meta svg {
+  width: 15px;
+  height: 15px;
+}
+.s-exp > p {
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--s-muted);
+}
+.s-progression {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.s-progression i {
+  margin-right: 8px;
+  font-style: normal;
+  color: var(--s-accent);
+}
+
+// Learning.
+.s-learn {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px 120px;
+}
+.s-learn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 340px;
+}
+.s-learn-item h3 {
+  margin-top: 16px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.s-learn-item p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+// Tools: groups placed around the heading.
+.s-tools {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  grid-template-areas:
+    'p0 p1 p2'
+    'p3 center p4'
+    '. p5 .';
+  align-items: center;
+  gap: 44px 32px;
+}
+.s-tools-center {
+  grid-area: center;
+  text-align: center;
+}
+.s-tool-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+@for $i from 0 through 5 {
+  .s-tool-group.pos-#{$i} {
+    grid-area: p#{$i};
+  }
+}
+.s-tool-label {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.s-tool-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.s-tool-group li {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--s-bg);
+  font-size: 13px;
+  box-shadow: 0 1px 2px rgb(13 15 23 / 0.06);
+}
+@media (max-width: 960px) {
+  .s-exp-grid {
+    grid-template-columns: 1fr;
+  }
+  .s-tools {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'center center' 'p0 p1' 'p2 p3' 'p4 p5';
+  }
+}
+@media (max-width: 640px) {
+  .s-card {
+    padding: 26px;
+    border-radius: 26px;
+  }
+  .s-tools {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'center' 'p0' 'p1' 'p2' 'p3' 'p4' 'p5';
+  }
+}
+// Real company marks sit on a white tile in both themes so their colours stay true.
+.s-monogram.has-logo {
+  padding: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(13 15 23 / 0.08);
+}
+.s-monogram img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.s-monogram.has-logo.on-dark {
+  background: #0d0f17;
+}

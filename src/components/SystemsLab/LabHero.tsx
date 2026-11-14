@@ -16,7 +16,15 @@ const LabHero = memo(() => (
       </div>
       <div className="lab-hero-grid">
         <div className="lab-hero-copy">
-          <p className="lab-eyebrow">SENIOR FULL STACK ENGINEER · 6 YEARS IN PRODUCTION</p>
+          <p className="lab-hero-name">
+            <span className="hero-hello">
+              <span aria-hidden="true" className="hero-wave">
+                👋
+              </span>
+              <span lang="am">ሰላም</span>, I’m <strong>Yonas Alem</strong>
+            </span>
+            <span className="lab-mono">SENIOR FULL STACK ENGINEER · 6 YEARS IN PRODUCTION</span>
+          </p>
           <h1>
             I build systems
             <br />
@@ -26,19 +34,21 @@ const LabHero = memo(() => (
             </span>
           </h1>
           <p className="lab-intro">
-            I’m Yonas. I’m usually the one called in when something that used to work stops working, and I stay until
-            the fix is durable, not just the ticket closed.
+            I’m usually the one called in when something that used to work stops working. I stay until the fix is
+            durable, not just the ticket closed.
           </p>
-          <p className="lab-hero-domains lab-mono">PAYMENT RAILS / REAL-MONEY GAMING / MARKETPLACE DATA</p>
+          <p className="lab-hero-now lab-mono">
+            <span>NOW</span> Keeping Amazon sellers’ numbers honest at TPK Synergy.
+          </p>
           <div className="lab-actions">
-            <a className="lab-button" href="#portfolio">
-              Explore my work <span aria-hidden="true">↘</span>
+            <a className="lab-button" href="#contact">
+              Let’s talk about a role <span aria-hidden="true">↗</span>
             </a>
             <a
               className="lab-text-link"
               download="Yonas_Alem_Senior_Software_Engineer_Resume.pdf"
               href="/assets/resume.pdf">
-              Get my résumé <span aria-hidden="true">↓</span>
+              Résumé, PDF <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

@@ -37,8 +37,8 @@ const LabHeader = memo(() => {
             <a className="nav-optional" href="#about">
               Engineer <span>03</span>
             </a>
-            <a href="#contact">
-              Let’s talk <span>↗</span>
+            <a className="nav-cta" href="#contact">
+              Let’s talk <span aria-hidden="true">↗</span>
             </a>
           </nav>
           <button

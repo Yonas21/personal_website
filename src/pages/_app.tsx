@@ -1,17 +1,20 @@
 import 'tailwindcss/tailwind.css';
 import '../globalStyles.scss';
+// Shared pieces reused from the Systems Lab version (explorer, palette, case visuals, reveal).
 import '../styles/lab-base.scss';
-import '../styles/lab-hero.scss';
 import '../styles/lab-explorer.scss';
 import '../styles/lab-replay.scss';
 import '../styles/lab-evidence.scss';
 import '../styles/lab-cases.scss';
-import '../styles/lab-profile.scss';
-import '../styles/lab-contact.scss';
 import '../styles/lab-leadership.scss';
-import '../styles/lab-projects.scss';
 import '../styles/lab-palette.scss';
 import '../styles/lab-motion.scss';
+// Homepage design.
+import '../styles/studio-base.scss';
+import '../styles/studio-hero.scss';
+import '../styles/studio-sections.scss';
+import '../styles/studio-work.scss';
+import '../styles/studio-footer.scss';
 
 import type {AppProps} from 'next/app';
 import {IBM_Plex_Mono, Instrument_Serif, Outfit} from 'next/font/google';

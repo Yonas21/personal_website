@@ -1,10 +1,16 @@
 import {memo} from 'react';
 
 import ContactForm from '../Sections/Contact/ContactForm';
+import CopyEmail from './CopyEmail';
+import WaysToWork from './WaysToWork';
 
 const LabContact = memo(() => (
   <section className="lab-contact lab-container lab-section" id="contact">
     <p className="lab-eyebrow">04 / NEXT CHAPTER</p>
+    <h2 className="ways-title" data-reveal>
+      Three ways to <em>work together.</em>
+    </h2>
+    <WaysToWork />
     <div className="contact-grid" data-reveal>
       <div>
         <h2>
@@ -16,13 +22,16 @@ const LabContact = memo(() => (
           </span>
         </h2>
         <p>
-          I’m open to remote senior full-stack roles.
+          Good problems, half-formed ideas, “this is probably nothing”.
           <br />
-          Tell me what you’re building. Let’s find out where I can help.
+          All welcome. Tell me what you’re building.
         </p>
-        <a className="contact-email" href="mailto:yonalem21@gmail.com">
-          yonalem21@gmail.com <span aria-hidden="true">↗</span>
-        </a>
+        <div className="contact-email-row">
+          <a className="contact-email" href="mailto:yonalem21@gmail.com">
+            yonalem21@gmail.com <span aria-hidden="true">↗</span>
+          </a>
+          <CopyEmail />
+        </div>
         <div className="contact-links">
           <a href="https://www.linkedin.com/in/yonasalem21/" rel="noreferrer" target="_blank">
             LinkedIn ↗
