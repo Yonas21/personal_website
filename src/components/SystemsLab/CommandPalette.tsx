@@ -1,5 +1,6 @@
 import {KeyboardEvent, memo, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
+import {useIncidents} from '../../hooks/useIncidents';
 import {useTheme} from '../../hooks/useTheme';
 import {filterCommands, PaletteCommand, REPLAY_EVENT} from './paletteCommands';
 
@@ -23,6 +24,7 @@ const scrollToTarget = (target: string) => {
 
 const CommandPalette = memo(({open, onClose}: Props) => {
   const {toggleTheme} = useTheme();
+  const {setView} = useIncidents();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
@@ -66,11 +68,13 @@ const CommandPalette = memo(({open, onClose}: Props) => {
       onClose();
       if (action.kind === 'go') {
         scrollToTarget(action.target);
+      } else if (action.kind === 'resume-view') {
+        setView('resume');
       } else if (action.kind === 'theme') {
         toggleTheme();
       } else if (action.kind === 'replay') {
-        scrollToTarget('#playground');
-        window.dispatchEvent(new CustomEvent(REPLAY_EVENT, {detail: {system: 0, mode: 'broken'}}));
+        scrollToTarget('#experience');
+        window.dispatchEvent(new CustomEvent(REPLAY_EVENT));
       } else if (action.kind === 'link') {
         const a = document.createElement('a');
         a.href = action.href;
@@ -83,7 +87,7 @@ const CommandPalette = memo(({open, onClose}: Props) => {
         a.click();
       }
     },
-    [onClose, toggleTheme],
+    [onClose, setView, toggleTheme],
   );
 
   const onKeyDown = useCallback(

@@ -1,4 +1,4 @@
-import {supportedCases} from '../../data/evidence';
+import {featuredCases} from '../../data/evidence';
 import {PERSON_EMAIL} from '../../data/site';
 
 export type PaletteAction =
@@ -6,7 +6,8 @@ export type PaletteAction =
   | {kind: 'link'; href: string; download?: string}
   | {kind: 'copy'; text: string}
   | {kind: 'theme'}
-  | {kind: 'replay'};
+  | {kind: 'replay'}
+  | {kind: 'resume-view'};
 
 export type PaletteCommand = {
   id: string;
@@ -17,67 +18,32 @@ export type PaletteCommand = {
   action: PaletteAction;
 };
 
-// Event the System Explorer listens for, so the palette can trigger a replay.
+// Event the incident provider listens for, so the palette can run every fix at once.
 export const REPLAY_EVENT = 'lab:replay';
 
 export const paletteCommands: PaletteCommand[] = [
   {
     id: 'experience',
     group: 'Navigate',
-    label: 'Career experience',
-    keywords: 'resume jobs',
+    label: 'Deploy log (experience)',
+    keywords: 'resume jobs career cake.shop',
     action: {kind: 'go', target: '#experience'},
   },
   {
     id: 'work',
     group: 'Navigate',
-    label: 'Selected work',
+    label: 'Postmortems (selected work)',
     keywords: 'cases portfolio',
     action: {kind: 'go', target: '#work'},
   },
   {
-    id: 'side',
-    group: 'Navigate',
-    label: 'Side projects',
-    keywords: 'upanotch upplai',
-    action: {kind: 'go', target: '#side-projects'},
-  },
-  {
-    id: 'play',
-    group: 'Navigate',
-    label: 'Playground: replay an incident',
-    keywords: 'demo replay',
-    action: {kind: 'go', target: '#playground'},
-  },
-  {
-    id: 'method',
-    group: 'Navigate',
-    label: 'How I work',
-    keywords: 'process steps',
-    action: {kind: 'go', target: '#method'},
-  },
-  {
-    id: 'tools',
-    group: 'Navigate',
-    label: 'Tools & capabilities',
-    keywords: 'skills stack',
-    action: {kind: 'go', target: '#tools'},
-  },
-  {
     id: 'contact',
     group: 'Navigate',
-    label: 'Ways to work together',
-    keywords: 'hire contact',
+    label: 'Contact',
+    keywords: 'hire email page me',
     action: {kind: 'go', target: '#contact'},
   },
-  {
-    id: 'words',
-    group: 'Navigate',
-    label: 'Kind words',
-    keywords: 'testimonials references',
-    action: {kind: 'go', target: '#testimonials'},
-  },
-  ...supportedCases.map((item, index) => ({
+  ...featuredCases.map((item, index) => ({
     id: `case-${index + 1}`,
     group: 'Case files' as const,
     label: item.title,
@@ -88,10 +54,18 @@ export const paletteCommands: PaletteCommand[] = [
   {
     id: 'replay',
     group: 'Do',
-    label: 'Break a deploy (replay)',
-    hint: 'SYS.01',
-    keywords: 'demo simulate cron',
+    label: 'Run all fixes',
+    hint: 'INC',
+    keywords: 'demo replay incident fix',
     action: {kind: 'replay'},
+  },
+  {
+    id: 'resume-view',
+    group: 'Do',
+    label: 'Open the résumé view',
+    hint: 'PLAIN',
+    keywords: 'cv recruiter print',
+    action: {kind: 'resume-view'},
   },
   {
     id: 'resume',
