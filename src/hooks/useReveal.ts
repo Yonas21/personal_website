@@ -3,8 +3,9 @@ import {RefObject, useEffect} from 'react';
 /**
  * Fades `[data-reveal]` descendants in as they scroll into view.
  * Content stays fully visible without JS: hiding only starts once `reveal-ready` is set here.
+ * Pass `key` when the content under `root` is swapped out, so the new elements get observed too.
  */
-export const useReveal = (root: RefObject<HTMLElement>): void => {
+export const useReveal = (root: RefObject<HTMLElement>, key?: string): void => {
   useEffect(() => {
     const el = root.current;
     if (!el || !('IntersectionObserver' in window)) {
@@ -37,5 +38,5 @@ export const useReveal = (root: RefObject<HTMLElement>): void => {
     el.classList.add('reveal-ready');
 
     return () => observer.disconnect();
-  }, [root]);
+  }, [root, key]);
 };
