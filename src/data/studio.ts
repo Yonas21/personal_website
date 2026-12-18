@@ -1,6 +1,6 @@
-// Content for the homepage. Sourced from public/assets/resume.pdf; **double asterisks** mark bold keywords.
+// Content for the homepage. Roles and dates follow LinkedIn; **double asterisks** mark bold keywords.
 
-export type ExperienceTag = 'Backend' | 'Frontend' | 'Leadership' | 'Contract';
+export type ExperienceLane = 'full-time' | 'contract';
 
 export type ExperienceCard = {
   company: string;
@@ -12,41 +12,58 @@ export type ExperienceCard = {
   tint: 'peach' | 'lavender' | 'sky' | 'mint';
   role: string;
   location: string;
+  /** Release tag in the deploy log: the month the role started, as YYYY.MM. */
+  tag: string;
   dates: string;
-  summary: string;
+  lane: ExperienceLane;
+  /** Shown on contract rows so overlapping dates read as deliberate, not hidden. */
+  laneNote?: string;
+  /** One sentence for the compact deploy log. The résumé view carries the full detail. */
+  impact: string;
   stack: string[];
-  tags: ExperienceTag[];
   progression?: string[];
 };
 
-export const experienceFilters: ('All' | ExperienceTag)[] = ['All', 'Backend', 'Frontend', 'Leadership', 'Contract'];
-
+// Dates follow LinkedIn (linkedin.com/in/yonasalem21). Newest first.
 export const experienceCards: ExperienceCard[] = [
   {
     company: 'TPK Synergy Limited',
     monogram: 'TPK',
     tint: 'peach',
     role: 'Senior Full Stack Engineer',
-    location: 'Remote',
+    location: 'Remote · Birmingham, UK',
+    tag: '2025.12',
     dates: 'Dec 2025 – Present',
-    summary:
-      'Amazon seller analytics across **marketplace, FBA, finance, PPC and inventory**. Kept **17 cron processes** alive through every deploy, wired **SP-API and Ads OAuth** end to end, and took the platform into **UK and EU marketplaces**.',
+    lane: 'full-time',
+    impact: 'Kept **17 cron processes** alive through every deploy and took Amazon seller analytics into **UK and EU marketplaces**.',
     stack: ['Node.js', 'PostgreSQL', 'BullMQ', 'Redis', 'Amazon SP-API'],
-    tags: ['Backend'],
+  },
+  {
+    company: 'Cake.Shop',
+    monogram: 'CS',
+    tint: 'sky',
+    role: 'Full-Stack Software Engineer',
+    location: 'Remote · Sydney, Australia',
+    tag: '2025.12',
+    dates: 'Dec 2025 – Oct 2026',
+    lane: 'contract',
+    laneNote: 'Contract, alongside TPK',
+    impact: 'Built an **AI-powered, multi-tenant ad platform**: DSP integrations, an **AI Copilot on Claude and MCP**, and Xero billing.',
+    stack: ['Next.js', 'TypeScript', 'AWS', 'Claude', 'MCP', 'Xero'],
   },
   {
     company: 'Mereb Technologies',
     monogram: 'M',
     logo: '/logos/mereb.svg',
     tint: 'lavender',
-    role: 'Lead Full Stack Developer',
+    role: 'Senior Full Stack Developer',
     location: 'Addis Ababa, Ethiopia',
-    dates: 'Apr 2022 – Oct 2025',
-    summary:
-      'Owned a **real-money gaming platform** end to end. Cut infrastructure cost **~35% (~$100K a year)**, took reports from **2 hours to under 30 minutes**, led a **software-integrity suite** for a major client and **mentored three junior engineers**.',
+    tag: '2022.04',
+    dates: 'Apr 2022 – Nov 2025',
+    lane: 'full-time',
+    impact: 'Cut infrastructure cost **~35% (~$100K a year)** and reports from **2 hours to under 30 minutes** on a real-money gaming platform.',
     stack: ['PostgreSQL', 'gRPC', 'PHP', 'React', 'AWS', 'Datadog'],
-    tags: ['Backend', 'Leadership'],
-    progression: ['Full Stack', 'Senior', 'Lead'],
+    progression: ['Full Stack', 'Senior'],
   },
   {
     company: 'Affiliate.com',
@@ -54,86 +71,60 @@ export const experienceCards: ExperienceCard[] = [
     logo: '/logos/affiliate.svg',
     logoOnDark: true,
     tint: 'sky',
-    role: 'Full Stack Developer · Contract',
+    role: 'Full Stack Developer',
     location: 'Remote',
-    dates: 'Feb 2023 – Aug 2023',
-    summary:
-      'Migrated a legacy **PHP API to Node.js and tRPC** while both platforms ran in parallel. Rebuilt validation in **Zod**, cut report time **~40%**, and reached **~85% test coverage** on migrated code.',
+    tag: '2023.02',
+    dates: 'Feb 2023 – Sep 2023',
+    lane: 'contract',
+    laneNote: 'Contract, alongside Mereb',
+    impact: 'Migrated a legacy **PHP API to Node.js and tRPC** with both platforms live, at **~85% test coverage**.',
     stack: ['Node.js', 'tRPC', 'Prisma', 'Zod', 'React'],
-    tags: ['Backend', 'Contract'],
   },
   {
-    company: 'Eaglelion Systems Technology',
+    company: 'EagleLion System Technology',
     monogram: 'E',
     logo: '/logos/eaglelion.png',
     tint: 'mint',
     role: 'Frontend Developer',
     location: 'Addis Ababa, Ethiopia',
-    dates: 'Feb 2021 – Apr 2022',
-    summary:
-      'Integrated **Mastercard, Visa, Telebirr** and bank APIs into products with **100K+ downloads** and **3B+ ETB** in volume. Replaced SOAP with REST and took GTmetrix from **45 to 97**.',
+    tag: '2021.03',
+    dates: 'Mar 2021 – Apr 2022',
+    lane: 'full-time',
+    impact: 'Shipped **Mastercard, Visa and Telebirr** payment rails behind **3B+ ETB** in volume.',
     stack: ['React', 'Next.js', 'Tailwind CSS', 'Payment APIs'],
-    tags: ['Frontend'],
   },
 ];
 
+// Only tools the experience and case studies on this page actually show.
 export const toolGroups = [
-  {name: 'Languages', tint: 'peach', tools: ['TypeScript', 'JavaScript', 'Go', 'Python', 'PHP', 'SQL']},
-  {name: 'Backend', tint: 'lavender', tools: ['Node.js', 'Express', 'FastAPI', 'Prisma', 'gRPC', 'tRPC', 'BullMQ']},
-  {name: 'Data', tint: 'sky', tools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis']},
-  {name: 'Frontend', tint: 'mint', tools: ['React', 'Next.js', 'Tailwind CSS', 'Material UI']},
-  {name: 'Cloud & DevOps', tint: 'sky', tools: ['AWS', 'Docker', 'Kubernetes', 'Nginx', 'GitHub Actions', 'Datadog']},
-  {name: 'Integrations', tint: 'peach', tools: ['Amazon SP-API', 'Mastercard', 'Visa', 'Telebirr', 'OpenAI', 'Gemini']},
+  {name: 'Languages', tint: 'peach', tools: ['TypeScript', 'JavaScript', 'SQL', 'PHP', 'Python']},
+  {name: 'Backend', tint: 'lavender', tools: ['Node.js', 'tRPC', 'gRPC', 'Prisma', 'BullMQ', 'Zod']},
+  {name: 'Data', tint: 'sky', tools: ['PostgreSQL', 'MySQL', 'Redis']},
+  {name: 'Frontend', tint: 'mint', tools: ['React', 'Next.js', 'Tailwind CSS']},
+  {name: 'Cloud & Ops', tint: 'sky', tools: ['AWS', 'Railway', 'Datadog', 'CI/CD']},
+  {name: 'AI & Integrations', tint: 'peach', tools: ['Claude', 'Gemini', 'MCP', 'Amazon SP-API', 'Xero', 'Telebirr']},
 ] as const;
-
-export const methodSteps = [
-  {
-    title: 'Reproduce it',
-    body: 'Make the failure happen on purpose. A bug I can trigger is a bug I can fix.',
-    trace: ['$ deploy --staging', '> SIGTERM', '> sync job: stranded ✗'],
-  },
-  {
-    title: 'Find the why',
-    body: 'Logs, job state, query plans. Follow the evidence until the cause explains every symptom.',
-    trace: ['EXPLAIN ANALYZE …', 'Seq Scan on email_records', '→ missing index'],
-  },
-  {
-    title: 'Make it hold',
-    body: 'Ship the fix with whatever stops it coming back, then write down what happened.',
-    trace: ['on SIGTERM:', '  drain in-flight jobs', '  exit 0 ✓'],
-  },
-];
 
 export const engagements = [
   {
     title: 'Full-time role',
     tint: 'peach',
-    body: 'Senior full-stack on a product team. From UTC+3 I overlap the whole European day and the US East morning.',
+    body: 'Senior full-stack on a product team. UTC+3 overlaps the European day and the US East morning.',
     pill: 'Remote · Full-time',
     subject: 'Senior full-stack role',
   },
   {
     title: 'Production problem',
     tint: 'lavender',
-    body: 'A job that went quiet, a query that takes minutes, numbers that don’t reconcile. Bring the symptom.',
+    body: 'A job that went quiet, a query that takes minutes, numbers that don’t add up. Bring the symptom.',
     pill: 'Contract',
     subject: 'Production problem',
   },
   {
     title: 'System walkthrough',
     tint: 'mint',
-    body: 'My production code lives in private repos. I’ll walk your team through the architecture on a call.',
+    body: 'My production code is private. I’ll walk your team through the architecture on a call.',
     pill: '30-minute call',
     subject: 'Architecture walkthrough call',
   },
 ] as const;
-
-export const strapline = [
-  'Boring deploys',
-  'Honest numbers',
-  'Idempotent migrations',
-  'Reading the logs first',
-  'Fixes that hold',
-  'Mentoring juniors',
-  'Every payment state handled',
-];

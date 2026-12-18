@@ -1,6 +1,6 @@
 import {TimelineItem} from './dataDef';
 
-// Source of truth: public/assets/resume.pdf. Keep wording and figures in sync with it.
+// Dates follow LinkedIn (linkedin.com/in/yonasalem21). Keep public/assets/resume.pdf in sync with this file.
 export const experience: TimelineItem[] = [
   {
     date: 'December 2025 – Present',
@@ -44,11 +44,32 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: 'April 2022 – October 2025',
+    date: 'December 2025 – October 2026',
+    company: 'Cake.Shop',
+    location: 'Remote · Sydney, Australia',
+    title: 'Full-Stack Software Engineer (Contract)',
+    note: 'Contract alongside TPK Synergy Limited',
+    technologies: ['Next.js', 'TypeScript', 'Node.js', 'AWS', 'Claude', 'Gemini', 'MCP', 'Xero'],
+    content: (
+      <ul>
+        <li>
+          Architected and built an AI-powered, multi-tenant advertising platform with Next.js, TypeScript, and AWS.
+        </li>
+        <li>Integrated Amazon DSP, Magnite, SpringServe, and Google DV360 for campaign management and reporting.</li>
+        <li>Built an AI Copilot on Claude, Gemini, and MCP for campaign planning and optimization.</li>
+        <li>Developed automated billing, reconciliation, and approval workflows with a Xero integration.</li>
+        <li>Implemented conversion tracking through GA4, CM360, and Shopify.</li>
+        <li>Engineered authentication, role-based access control, and tenant-level data isolation.</li>
+        <li>Managed AWS infrastructure, CI/CD pipelines, automated testing, and production deployments.</li>
+      </ul>
+    ),
+  },
+  {
+    date: 'April 2022 – November 2025',
     company: 'Mereb Technologies',
     location: 'Addis Ababa, Ethiopia',
-    title: 'Lead Full Stack Developer',
-    note: 'Full Stack → Senior → Lead',
+    title: 'Senior Full Stack Developer',
+    note: 'Progressed from Full Stack Developer to Senior Full Stack Developer',
     technologies: ['PostgreSQL', 'gRPC', 'PHP', 'React', 'AWS', 'Datadog'],
     content: (
       <ul>
@@ -87,7 +108,7 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: 'February 2023 – August 2023',
+    date: 'February 2023 – September 2023',
     company: 'Affiliate.com',
     location: 'Remote',
     title: 'Full Stack Developer (Contract)',
@@ -116,8 +137,8 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: 'February 2021 – April 2022',
-    company: 'Eaglelion Systems Technology',
+    date: 'March 2021 – April 2022',
+    company: 'EagleLion System Technology',
     location: 'Addis Ababa, Ethiopia',
     title: 'Frontend Developer',
     href: 'https://play.google.com/store/apps/details?id=com.eaglelionsystems.nedaj',

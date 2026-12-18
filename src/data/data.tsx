@@ -151,7 +151,7 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     title: 'Nedaj payments',
-    subtitle: 'Eaglelion Systems Technology',
+    subtitle: 'EagleLion System Technology',
     kind: 'Shipped product',
     problem:
       'A fuel-purchase app had to talk to Mastercard, Visa, Telebirr, and commercial banks, with incomplete provider docs and a SOAP past.',

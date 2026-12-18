@@ -4,6 +4,7 @@ import {PortfolioItem} from './dataDef';
 export const evidenceSources = {
   letter: 'https://docs.google.com/document/d/14F9HUKP1AXvzthzAYqWG4hjnxGHp0gGm4VX13Xjw-Ps/edit',
   linkedin: 'https://www.linkedin.com/in/yonasalem21/',
+  recommendations: 'https://www.linkedin.com/in/yonasalem21/details/recommendations/',
   upwork: 'https://www.upwork.com/freelancers/~01682245c0c04d20d0',
 };
 
@@ -43,7 +44,7 @@ export const colleagueReferences = [
     role: 'Engineering teammate · October 2023',
     quote: 'Yonas is proactive and consistently delivers high-quality results.',
     context: 'Worked together on multiple projects.',
-    source: evidenceSources.linkedin,
+    source: evidenceSources.recommendations,
     label: 'Read on LinkedIn',
   },
   {
@@ -51,7 +52,7 @@ export const colleagueReferences = [
     role: 'Engineering teammate · August 2023',
     quote: 'He goes above and beyond for solving a problem',
     context: 'Worked together for almost a year.',
-    source: evidenceSources.linkedin,
+    source: evidenceSources.recommendations,
     label: 'Read on LinkedIn',
   },
   {
@@ -64,3 +65,6 @@ export const colleagueReferences = [
     label: 'Read the client review',
   },
 ];
+
+// The homepage shows only the three cases the incidents replay: reliability, performance, payments.
+export const featuredCases = supportedCases.slice(0, 3);
