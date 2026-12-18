@@ -1,0 +1,254 @@
+// Pager bar and hero. The hero is the one part of the page that is never broken.
+
+// Pager status in the top bar.
+.inc-pager-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--s-line);
+  border-radius: 999px;
+  background: var(--s-card);
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 12.5px;
+  min-height: 42px;
+}
+.inc-pager[data-healthy='true'] .inc-pager-status {
+  padding-right: 16px;
+  color: var(--inc-green);
+}
+.inc-pager-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.inc-pager-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--inc-red);
+  transition: background 300ms ease;
+}
+.inc-pager-dots i[data-phase='open'] {
+  animation: inc-pulse 1.6s ease-in-out infinite;
+}
+.inc-pager-dots i[data-phase='fixing'] {
+  background: var(--inc-amber);
+}
+.inc-pager-dots i[data-phase='resolved'] {
+  background: var(--inc-green);
+}
+.inc-pager-fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--inc-red);
+  color: #fff;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.inc-narrow {
+  display: none;
+}
+.inc-pager-fix svg {
+  width: 12px;
+  height: 12px;
+}
+.inc-view-toggle {
+  white-space: nowrap;
+}
+.inc-view-toggle[aria-pressed='true'] {
+  background: var(--s-ink);
+  color: var(--s-ink-fg);
+}
+@keyframes inc-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+// Hero.
+.inc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 64px;
+  align-items: center;
+  padding: 40px 0 64px;
+}
+.inc-oncall {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--s-muted);
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.inc-oncall > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--inc-green);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--inc-green) 22%, transparent);
+}
+.inc-oncall .lab-local-time strong {
+  color: var(--s-fg);
+}
+.inc-hello {
+  margin-top: 30px;
+  color: var(--s-muted);
+  font-size: 22px;
+}
+.inc-hero h1 {
+  margin: 2px 0 0;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(64px, 10.5vw, 150px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+.inc-role {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.inc-tagline {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: var(--s-muted);
+  font-size: 20px;
+  line-height: 1.45;
+}
+.inc-bait {
+  margin-top: 28px;
+  max-width: 54ch;
+  padding-left: 16px;
+  border-left: 2px solid var(--inc-red);
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.inc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-top: 30px;
+}
+.inc-hero-meta {
+  margin-top: 22px;
+  color: var(--s-muted);
+  font-size: 13px;
+}
+
+// Photo and the CTO's line beside it.
+.inc-hero-side {
+  margin: 0;
+  padding: 14px 14px 22px;
+  border: 1px solid var(--s-line);
+  border-radius: 26px;
+  background: var(--s-card);
+  rotate: 1.5deg;
+}
+.inc-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4 / 5;
+}
+.inc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.inc-photo-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.7);
+  color: #6ff0b4;
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 12px;
+}
+.inc-hero-side blockquote {
+  margin: 18px 6px 0;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.3;
+}
+.inc-hero-side figcaption {
+  margin: 10px 6px 0;
+  color: var(--s-muted);
+  font-size: 13px;
+}
+.inc-hero-side figcaption a {
+  color: var(--s-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// On narrow screens the status text is hidden visually but stays in the accessibility tree, so the
+// aria-live count is still announced to screen readers.
+@media (max-width: 960px) {
+  .inc-pager-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 860px) {
+  .inc-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 0 80px;
+  }
+  .inc-hero-side {
+    max-width: 360px;
+    rotate: none;
+  }
+}
+@media (max-width: 640px) {
+  .inc-pager .s-logo > span:last-child,
+  .inc-pager .s-nav-actions > .s-icon-btn {
+    display: none;
+  }
+  .inc-pager-status {
+    gap: 8px;
+    padding-left: 10px;
+  }
+  .inc-pager-fix {
+    padding: 7px 10px;
+  }
+  .inc-view-toggle {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .inc-pager .s-nav-row {
+    gap: 8px;
+  }
+  // Visually swap to the short label; screen readers keep the full one.
+  .inc-pager-fix .inc-wide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .inc-pager-fix .inc-narrow {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inc-pager-dots i[data-phase='open'] {
+    animation: none;
+  }
+}

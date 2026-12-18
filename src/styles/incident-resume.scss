@@ -1,0 +1,196 @@
+// Résumé view: one quiet column on paper, in either theme, and the only thing that prints.
+.rv {
+  width: min(820px, calc(100% - 32px));
+  margin: 32px auto 80px;
+  padding: 56px 60px;
+  border-radius: 6px;
+  background: #fbfaf7;
+  color: #1b1d22;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.25);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.rv a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rv-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid #1b1d22;
+}
+.rv h1 {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+}
+.rv-role {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.rv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  color: #50545e;
+  font-size: 14px;
+}
+.rv-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rv-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid #1b1d22;
+  border-radius: 999px;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rv-actions svg {
+  width: 14px;
+  height: 14px;
+}
+.rv h2 {
+  margin: 30px 0 12px;
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rv-item + .rv-item {
+  margin-top: 18px;
+}
+.rv-item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rv-item-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.rv-item-head span {
+  flex-shrink: 0;
+  color: #50545e;
+  font-size: 13.5px;
+}
+.rv-meta {
+  color: #50545e;
+  font-size: 13.5px;
+}
+.rv-list,
+.rv-bullets ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+.rv-bullets li + li {
+  margin-top: 3px;
+}
+.rv-skills div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+}
+.rv-skills dt {
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .rv {
+    padding: 32px 22px;
+  }
+  .rv-head,
+  .rv-item-head {
+    flex-direction: column;
+  }
+  .rv-actions {
+    flex-direction: row;
+  }
+  .rv-skills div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0.55in 0.6in;
+}
+// Print: two letter pages, black on white, regardless of the site theme.
+@media print {
+  html,
+  body,
+  .studio {
+    min-height: 0;
+    background: #fff !important;
+  }
+  .studio > :not(.rv) {
+    display: none !important;
+  }
+  .rv {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    font-size: 10.5px;
+    line-height: 1.42;
+  }
+  .rv a {
+    text-decoration: none;
+  }
+  .rv-actions {
+    display: none;
+  }
+  .rv-head {
+    padding-bottom: 10px;
+  }
+  .rv h1 {
+    font-size: 34px;
+  }
+  .rv-role {
+    margin-top: 4px;
+  }
+  .rv-contact,
+  .rv-meta,
+  .rv-item-head span {
+    font-size: 10.5px;
+  }
+  .rv h2 {
+    margin: 14px 0 6px;
+    font-size: 10px;
+  }
+  .rv-item {
+    break-inside: avoid;
+  }
+  .rv-item + .rv-item {
+    margin-top: 9px;
+  }
+  .rv-item-head h3 {
+    font-size: 12px;
+  }
+  .rv-list,
+  .rv-bullets ul {
+    margin-top: 3px;
+    padding-left: 14px;
+  }
+  .rv-bullets li + li {
+    margin-top: 1px;
+  }
+  .rv-skills div {
+    grid-template-columns: 120px 1fr;
+  }
+}

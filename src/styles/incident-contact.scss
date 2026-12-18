@@ -1,0 +1,75 @@
+// Contact ("Page me"), the page's final section, and the one-line footer.
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.cp-card {
+  position: relative;
+  display: block;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--s-line);
+  border-radius: 20px;
+  background: var(--s-card);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.cp-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--s-accent);
+}
+.cp-pill {
+  color: var(--s-muted);
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cp-card h3 {
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.cp-card p {
+  margin-top: 6px;
+  color: var(--s-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cp-arrow {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--s-accent);
+}
+.cp-direct {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 30px;
+}
+
+.inc-footer {
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--s-line);
+  color: var(--s-muted);
+  font-size: 13px;
+}
+.inc-footer .s-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+@media (max-width: 860px) {
+  .cp-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+}

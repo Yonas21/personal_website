@@ -1,0 +1,268 @@
+// Incident states. Open sections look visibly broken (tilted, drained, misaligned, stamped) while every word
+// stays in place and readable. Fixing snaps them back with a slight overshoot, staggered row by row.
+// Individual `rotate` / `translate` properties are used on purpose: they compose with the `transform` that
+// the scroll-reveal animation sets, instead of fighting it.
+.studio {
+  --inc-red: #d8432f;
+  --inc-amber: #b7791f;
+  --inc-green: #1f9d63;
+  --inc-snap: cubic-bezier(0.2, 1.45, 0.35, 1);
+}
+.dark .studio {
+  --inc-red: #ff6a55;
+  --inc-amber: #ffb547;
+  --inc-green: #43d495;
+}
+
+// Tilted, knocked-out pieces must never cause sideways scrolling on a phone.
+.inc-zone {
+  overflow-x: clip;
+}
+// Shorter rhythm than the base sections: the whole page should read in a few screens.
+.s-section.inc-zone {
+  padding-block: 64px 72px;
+}
+.inc-zone .s-title {
+  margin-bottom: 32px;
+}
+.inc-zone .s-title h2 {
+  font-size: clamp(34px, 4.2vw, 50px);
+}
+
+// Alert banner.
+.inc-alert {
+  margin: 0 auto 36px;
+  max-width: 1040px;
+  padding: 14px 16px 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--inc-red) 45%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--inc-red) 7%, var(--s-bg));
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 13px;
+  transition: border-color 400ms ease, background 400ms ease;
+}
+[data-incident='fixing'] .inc-alert {
+  border-color: color-mix(in srgb, var(--inc-amber) 55%, transparent);
+  background: color-mix(in srgb, var(--inc-amber) 7%, var(--s-bg));
+}
+[data-incident='resolved'] .inc-alert {
+  border-color: color-mix(in srgb, var(--inc-green) 40%, transparent);
+  background: color-mix(in srgb, var(--inc-green) 6%, var(--s-bg));
+}
+.inc-alert-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.inc-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--inc-red);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.inc-code svg {
+  width: 16px;
+  height: 16px;
+}
+.inc-code b {
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--s-bg);
+  background: var(--inc-red);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+[data-incident='fixing'] .inc-code {
+  color: var(--inc-amber);
+}
+[data-incident='fixing'] .inc-code b {
+  background: var(--inc-amber);
+}
+[data-incident='resolved'] .inc-code {
+  color: var(--inc-green);
+}
+[data-incident='resolved'] .inc-code b {
+  background: var(--inc-green);
+}
+.inc-alert-text {
+  flex: 1;
+  min-width: 220px;
+  color: var(--s-fg);
+}
+.inc-alert-text em {
+  color: var(--s-muted);
+  font-style: normal;
+}
+.inc-fix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--inc-red);
+  color: #fff;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.inc-fix-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.inc-fix-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+// Fix log, typed out line by line.
+.inc-log {
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--s-line);
+  list-style: none;
+}
+.inc-log li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  padding: 2px 0;
+  color: var(--s-fg);
+  animation: inc-line 260ms ease both;
+}
+.inc-log time {
+  color: var(--s-muted);
+}
+.inc-log .is-dim {
+  color: var(--s-muted);
+}
+.inc-log .is-ok {
+  color: var(--inc-green);
+}
+.inc-log .is-bad {
+  color: var(--inc-red);
+}
+@keyframes inc-line {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+
+// The broken section.
+.inc-body {
+  position: relative;
+  transition: rotate 900ms var(--inc-snap), translate 900ms var(--inc-snap);
+}
+.inc-body::before {
+  content: attr(data-stamp);
+  position: absolute;
+  z-index: 3;
+  top: 6px;
+  right: 2%;
+  max-width: 70%;
+  padding: 8px 14px;
+  border: 2px dashed var(--inc-red);
+  border-radius: 8px;
+  color: var(--inc-red);
+  background: color-mix(in srgb, var(--s-bg) 82%, transparent);
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  rotate: 4deg;
+  pointer-events: none;
+  transition: opacity 300ms ease, scale 300ms ease;
+}
+.inc-body::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -12px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--s-fg) 5%, transparent) 3px 4px
+  );
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+.inc-body > * {
+  transition: filter 700ms ease, opacity 700ms ease;
+}
+.inc-zone:not([data-incident='resolved']) .inc-body {
+  rotate: -0.7deg;
+  translate: 0 12px;
+}
+// Drain the content, not the wrapper, so the red stamp keeps its colour.
+.inc-zone:not([data-incident='resolved']) .inc-body > * {
+  filter: saturate(0.15) contrast(0.92);
+  opacity: 0.66;
+}
+[data-incident='resolved'] .inc-body::before {
+  opacity: 0;
+  scale: 0.9;
+}
+[data-incident='resolved'] .inc-body::after {
+  opacity: 0;
+}
+
+// Pieces knocked out of line, each its own way.
+.inc-body :is(.dl-row, .pm-doc, .cp-card, .s-title) {
+  transition: rotate 800ms var(--inc-snap), translate 800ms var(--inc-snap), letter-spacing 600ms ease;
+}
+.inc-zone:not([data-incident='resolved']) .inc-body {
+  :is(.dl-row, .pm-doc, .cp-card):nth-child(odd) {
+    translate: 22px 6px;
+    rotate: 0.8deg;
+  }
+  :is(.dl-row, .pm-doc, .cp-card):nth-child(even) {
+    translate: -16px -4px;
+    rotate: -1.1deg;
+  }
+  :is(.dl-row, .pm-doc):nth-child(3n) {
+    translate: 8px 18px;
+    rotate: 1.6deg;
+  }
+  .s-title {
+    letter-spacing: 0.08em;
+    translate: -10px 0;
+  }
+}
+// Stagger the snap so the section reassembles top to bottom.
+@for $i from 1 through 6 {
+  .inc-body :is(.dl-row, .pm-doc, .cp-card):nth-child(#{$i}) {
+    transition-delay: #{$i * 70}ms;
+  }
+}
+
+@media (max-width: 760px) {
+  .inc-zone:not([data-incident='resolved']) .inc-body {
+    rotate: -0.4deg;
+    :is(.dl-row, .pm-doc, .cp-card):nth-child(n) {
+      translate: 6px 4px;
+      rotate: 0.6deg;
+    }
+    :is(.dl-row, .pm-doc, .cp-card):nth-child(even) {
+      translate: -6px 0;
+      rotate: -0.7deg;
+    }
+  }
+  .inc-body::before {
+    max-width: 90%;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inc-body,
+  .inc-body > *,
+  .inc-body :is(.dl-row, .pm-doc, .cp-card, .s-title),
+  .inc-log li {
+    transition: none;
+    animation: none;
+  }
+}
