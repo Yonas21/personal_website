@@ -15,6 +15,12 @@ import '../styles/studio-hero.scss';
 import '../styles/studio-sections.scss';
 import '../styles/studio-work.scss';
 import '../styles/studio-footer.scss';
+// Incident mode.
+import '../styles/incident-gate.scss';
+import '../styles/incident-hero.scss';
+import '../styles/incident-sections.scss';
+import '../styles/incident-contact.scss';
+import '../styles/incident-resume.scss';
 
 import type {AppProps} from 'next/app';
 import {IBM_Plex_Mono, Instrument_Serif, Outfit} from 'next/font/google';
