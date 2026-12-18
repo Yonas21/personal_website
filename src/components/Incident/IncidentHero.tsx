@@ -1,4 +1,4 @@
-import {ArrowUpRightIcon, PlayIcon} from '@heroicons/react/24/solid';
+import {EnvelopeIcon, PlayIcon} from '@heroicons/react/24/solid';
 import Image from 'next/image';
 import {memo, useCallback} from 'react';
 
@@ -9,6 +9,7 @@ import profileImage from '../../images/profilepic.jpg';
 import LocalTime from '../SystemsLab/LocalTime';
 
 // The hero is the one part of the page that is never broken: name, role, proof and contact are always intact.
+// Email is the primary action; the incidents are optional, since they also fix themselves as you scroll.
 const IncidentHero = memo(() => {
   const {openCount, startAll, setView} = useIncidents();
   const fixAll = useCallback(() => {
@@ -38,25 +39,27 @@ const IncidentHero = memo(() => {
               <strong>
                 {openCount} open incident{openCount === 1 ? '' : 's'}
               </strong>
-              . I left them for you. Each one is a real production failure I fixed. Run the fix to replay how it went.
+              . I left them for you. Each one is a real production failure I fixed, and each fix replays as you scroll
+              to it.
             </>
           ) : (
             <>Every incident on this page is resolved. The fix logs below are the receipts.</>
           )}
         </p>
         <div className="inc-hero-actions">
-          {openCount > 0 && (
-            <button className="s-cta" onClick={fixAll} type="button">
-              <PlayIcon aria-hidden="true" />
-              Run the fixes
-            </button>
-          )}
+          <a className="s-cta" href={`mailto:${PERSON_EMAIL}?subject=${encodeURIComponent('Senior full-stack role')}`}>
+            <EnvelopeIcon aria-hidden="true" />
+            Email me about a role
+          </a>
           <button className="s-ghost-btn" onClick={() => setView('resume')} type="button">
             Skip to the résumé view
           </button>
-          <a className="s-link" href={`mailto:${PERSON_EMAIL}?subject=${encodeURIComponent('Senior full-stack role')}`}>
-            Email me <ArrowUpRightIcon aria-hidden="true" />
-          </a>
+          {openCount > 0 && (
+            <button className="inc-run-link" onClick={fixAll} type="button">
+              <PlayIcon aria-hidden="true" />
+              Run all fixes now
+            </button>
+          )}
         </div>
         <p className="inc-hero-meta">6 years in production · Addis Ababa, UTC+3 · open to remote roles</p>
       </div>

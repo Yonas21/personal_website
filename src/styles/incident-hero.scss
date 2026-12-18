@@ -138,6 +138,20 @@
   gap: 14px 18px;
   margin-top: 30px;
 }
+.inc-run-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--inc-red);
+  font-family: var(--font-ibm-plex), ui-monospace, monospace;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inc-run-link svg {
+  width: 12px;
+  height: 12px;
+}
 .inc-hero-meta {
   margin-top: 22px;
   color: var(--s-muted);

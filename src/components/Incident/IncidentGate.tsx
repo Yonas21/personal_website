@@ -1,5 +1,5 @@
 import {CheckCircleIcon, ExclamationTriangleIcon, PlayIcon} from '@heroicons/react/24/solid';
-import {memo, PropsWithChildren, useEffect, useState} from 'react';
+import {memo, PropsWithChildren, useEffect, useRef, useState} from 'react';
 
 import {Incident} from '../../data/incidents';
 import {useIncidents} from '../../hooks/useIncidents';
@@ -7,19 +7,49 @@ import {explorerScripts} from '../SystemsLab/explorerScripts';
 
 const LINE_MS = 520;
 const SETTLE_MS = 450;
+/** How long a section sits in the middle of the screen before its fix runs on its own. */
+const AUTO_FIX_MS = 1800;
 
 type Props = PropsWithChildren<{incident: Incident; sectionId: string; labelledBy: string; alt?: boolean}>;
 
 /**
  * Wraps a section in an incident. While open, the section is visibly degraded but its content stays in the
  * DOM, readable and indexable: the damage is purely visual. "Run the fix" replays the real fix log, then the
- * section snaps back into place. With reduced motion the fix applies at once.
+ * section snaps back into place. Nobody has to click: once the section has sat in the middle of the screen for
+ * a moment, the fix runs on its own, so no visitor reads a "broken" page by accident. With reduced motion the
+ * fix applies at once.
  */
 const IncidentGate = memo(({incident, sectionId, labelledBy, alt, children}: Props) => {
   const {phases, start, finish} = useIncidents();
   const phase = phases[incident.id];
   const lines = explorerScripts[incident.script].fixed;
   const [shown, setShown] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Auto-fix: start the timer when the section crosses the middle band of the viewport, cancel it if the
+  // visitor scrolls away first. A band rather than a visibility ratio, because some sections are taller than
+  // a phone screen and would never reach a ratio.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (phase !== 'open' || !el || !('IntersectionObserver' in window)) {
+      return;
+    }
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearTimeout(timer);
+        if (entry.isIntersecting) {
+          timer = window.setTimeout(() => start(incident.id), AUTO_FIX_MS);
+        }
+      },
+      {rootMargin: '-35% 0px -35% 0px'},
+    );
+    observer.observe(el);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [phase, start, incident.id]);
 
   useEffect(() => {
     if (phase !== 'fixing') {
@@ -43,7 +73,8 @@ const IncidentGate = memo(({incident, sectionId, labelledBy, alt, children}: Pro
       aria-labelledby={labelledBy}
       className={`s-section inc-zone${alt ? ' is-alt' : ''}`}
       data-incident={phase}
-      id={sectionId}>
+      id={sectionId}
+      ref={sectionRef}>
       <div className="s-wrap">
         <div className="inc-alert" role="status">
           <div className="inc-alert-row">

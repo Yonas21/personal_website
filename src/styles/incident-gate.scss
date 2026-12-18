@@ -251,9 +251,18 @@
       rotate: -0.7deg;
     }
   }
+  // On phones the stamp sits above the heading in the flow instead of on top of it.
   .inc-body::before {
-    max-width: 90%;
+    position: static;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 18px;
     font-size: 11px;
+    rotate: -1.5deg;
+  }
+  [data-incident='resolved'] .inc-body::before {
+    display: none;
   }
 }
 
